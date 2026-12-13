@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 
-export const TELEGRAM_INVITE_URL = 'https://t.me/+ECeSE3G3139hMDhl';
+export const TELEGRAM_INVITE_URL = '/telegram';
 
 export function TelegramLogoSvg({ className = 'w-12 h-12' }: { className?: string }) {
   return (
