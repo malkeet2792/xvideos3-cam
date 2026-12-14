@@ -1,7 +1,7 @@
 'use client';
 
 import SmartThumbnail from './components/SmartThumbnail';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 
 interface ThumbItem {
   src?: string;
@@ -112,16 +112,35 @@ export default function VideoCard({
   const [isPreviewing, setIsPreviewing] = useState(false);
   const [frameIdx, setFrameIdx] = useState(0);
   const [fallbackIdx, setFallbackIdx] = useState(0);
+  const autoStopTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const preloadFrames = () => {
+    if (typeof window === 'undefined') return;
+    frames.slice(1).forEach((src) => {
+      const img = new window.Image();
+      img.referrerPolicy = 'no-referrer';
+      img.src = src;
+    });
+  };
 
   const startSinglePreview = () => {
-    if (frames.length <= 1) return;
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent(PREVIEW_SYNC_EVENT, { detail: video.id }));
     }
+    preloadFrames();
     setIsPreviewing(true);
+    if (frames.length > 1) {
+      setFrameIdx((prev) => (prev === 0 ? 1 : prev));
+    }
+    if (autoStopTimer.current) clearTimeout(autoStopTimer.current);
+    autoStopTimer.current = setTimeout(() => {
+      setIsPreviewing(false);
+      setFrameIdx(0);
+    }, 5000);
   };
 
   const stopPreview = () => {
+    if (autoStopTimer.current) clearTimeout(autoStopTimer.current);
     setIsPreviewing(false);
     setFrameIdx(0);
     setFallbackIdx(0);
@@ -137,20 +156,16 @@ export default function VideoCard({
     const onAnotherCardActive = (e: Event) => {
       const activeId = (e as CustomEvent<string>).detail;
       if (activeId !== video.id) {
+        if (autoStopTimer.current) clearTimeout(autoStopTimer.current);
         setIsPreviewing(false);
         setFrameIdx(0);
       }
     };
-    const onScrollStop = () => {
-      setIsPreviewing(false);
-      setFrameIdx(0);
-    };
 
     window.addEventListener(PREVIEW_SYNC_EVENT, onAnotherCardActive);
-    window.addEventListener('scroll', onScrollStop, { passive: true });
     return () => {
+      if (autoStopTimer.current) clearTimeout(autoStopTimer.current);
       window.removeEventListener(PREVIEW_SYNC_EVENT, onAnotherCardActive);
-      window.removeEventListener('scroll', onScrollStop);
     };
   }, [video.id]);
 
@@ -158,7 +173,7 @@ export default function VideoCard({
     if (!isPreviewing || frames.length <= 1) return;
     const interval = setInterval(() => {
       setFrameIdx((prev) => (prev + 1) % frames.length);
-    }, 650);
+    }, 360);
     return () => clearInterval(interval);
   }, [isPreviewing, frames.length]);
 
@@ -183,11 +198,13 @@ export default function VideoCard({
       onTouchStart={() => {
         startSinglePreview();
       }}
-      className="active:opacity-80 group bg-transparent flex flex-col w-full min-w-0 overflow-hidden"
+      className="group bg-transparent flex flex-col w-full min-w-0 overflow-hidden"
     >
       <div className="relative w-full aspect-video bg-[#111] overflow-hidden rounded-lg border border-gray-800/70">
         <div
-          className="w-full h-full"
+          className={`w-full h-full transition-transform duration-100 ease-out will-change-transform ${
+            isPreviewing ? 'scale-[1.06]' : 'group-hover:scale-[1.06]'
+          }`}
           onErrorCapture={() => {
             if (fallbackIdx + 1 < frames.length) {
               setFallbackIdx((prev) => prev + 1);
@@ -195,17 +212,17 @@ export default function VideoCard({
           }}
         >
           <SmartThumbnail src={activePrimary} alt={video.title} priority={priority} />
-        </div>
 
-        {activePreviewSrc && activePreviewSrc !== primary && (
-          <img
-            src={activePreviewSrc}
-            alt=""
-            aria-hidden="true"
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-          />
-        )}
+          {activePreviewSrc && activePreviewSrc !== primary && (
+            <img
+              src={activePreviewSrc}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+            />
+          )}
+        </div>
 
         <div className="absolute bottom-1.5 right-1.5 flex items-center gap-1 bg-black/85 px-1.5 py-0.5 rounded text-[11px] font-bold">
           <span className="text-[#FF9900] tracking-tight">HD</span>
@@ -215,7 +232,7 @@ export default function VideoCard({
         {isPreviewing && frames.length > 1 && (
           <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-black/60 pointer-events-none">
             <div
-              className="h-full bg-[#FF9900] transition-all duration-300"
+              className="h-full bg-[#FF9900] transition-all duration-150"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -223,7 +240,7 @@ export default function VideoCard({
       </div>
 
       <div className="pt-2 pb-1 px-0.5">
-        <h3 className="text-[#e5e5e5] group-hover:text-[#FF9900] text-[14px] sm:text-[13.5px] font-semibold line-clamp-2 leading-snug transition">
+        <h3 className="text-[#e5e5e5] group-hover:text-[#FF9900] text-[14px] sm:text-[13.5px] font-semibold line-clamp-2 leading-snug transition-colors duration-100">
           {video.title}
         </h3>
         <div className="mt-1 flex items-center gap-3 text-[12px] text-[#969696]">
