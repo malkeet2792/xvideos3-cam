@@ -1,3 +1,5 @@
+import dns from "node:dns";
+try { dns.setDefaultResultOrder("ipv4first"); } catch {}
 import ClickLearningTracker from './components/ClickLearningTracker';
 import InstantProgressBar from './components/InstantProgressBar';
 import DeferredAdScripts from './DeferredAdScripts';

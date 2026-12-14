@@ -41,7 +41,7 @@ async function fetchEpornerVideo(id: string): Promise<EpornerVideo | null> {
   try {
     const res = await fetch(
       `https://www.eporner.com/api/v2/video/id/?id=${encodeURIComponent(id)}&thumbsize=big&format=json`,
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(4000) }
     );
     if (!res.ok) return null;
     const data = (await res.json()) as EpornerVideo;
