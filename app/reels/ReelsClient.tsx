@@ -1,5 +1,5 @@
+"use client";
 import { BLOCKED_VIDEO_IDS } from "../../lib/blockedVideos";
-'use client';
 import { fastApiFetch } from "../lib/fastFetch";
 import ReelsVastAd from '../ReelsVastAd';
 import { useEffect, useState, useRef, useCallback } from 'react';

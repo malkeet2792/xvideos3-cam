@@ -1,5 +1,5 @@
+"use client";
 import { isBlockedVideoId } from "../../../lib/blockedVideos";
-'use client';
 import { fastApiFetch } from "../../lib/fastFetch";
 import ExoNativeAd from '../../components/ExoNativeAd';
 import SmartThumbnail from '../../components/SmartThumbnail';
