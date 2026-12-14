@@ -23,22 +23,26 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: 'Bingbot',
-        allow: '/',
+        allow: ['/', '/api/tg-thumb/', '/api/tg-stream/'],
         disallow: ['/api/', '/login', '/signup', '/history', '/*?q=', '/*?sort='],
         crawlDelay: 2,
       },
       {
         userAgent: 'YandexBot',
-        allow: '/',
+        allow: ['/', '/api/tg-thumb/', '/api/tg-stream/'],
         disallow: ['/api/', '/login', '/signup', '/history', '/*?q=', '/*?sort='],
         crawlDelay: 2,
       },
       {
         userAgent: '*',
-        allow: '/',
+        allow: ['/', '/api/tg-thumb/', '/api/tg-stream/'],
         disallow: ['/api/', '/login', '/signup', '/history', '/*?q=', '/*?sort='],
       },
     ],
-    sitemap: ['https://indiansexvideo.tv/sitemap.xml', 'https://indiansexvideo.tv/sitemap-index.xml'],
+    sitemap: [
+      'https://indiansexvideo.tv/sitemap-telegram.xml',
+      'https://indiansexvideo.tv/sitemap.xml',
+      'https://indiansexvideo.tv/sitemap-index.xml',
+    ],
   };
 }
