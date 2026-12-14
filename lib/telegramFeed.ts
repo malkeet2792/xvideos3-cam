@@ -35,14 +35,14 @@ export function mapTelegramRowToVideo(row: TelegramVideoRow): UnifiedVideo {
   } as UnifiedVideo;
 }
 
-export async function fetchTelegramVideos(limit: number = 24): Promise<UnifiedVideo[]> {
+export async function fetchTelegramVideos(limit: number = 24, offset: number = 0): Promise<UnifiedVideo[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return [];
 
   try {
     const res = await fetch(
-      `${url}/rest/v1/telegram_videos?select=*&order=msg_id.desc&limit=${limit}`,
+      `${url}/rest/v1/telegram_videos?select=*&order=msg_id.desc&limit=${limit}&offset=${Math.max(0, offset)}`,
       {
         headers: { apikey: key, Authorization: `Bearer ${key}` },
         next: { revalidate: 60 },

@@ -96,7 +96,13 @@ export default async function HomePage({
     if (!thumb) {
       const uniqueFallback = todaysVideos.find((v) => {
         const src = v?.default_thumb?.src || '';
-        return src && !usedThumbs.has(src);
+        return (
+          src &&
+          src.startsWith('http') &&
+          !src.includes('/api/tg-thumb') &&
+          !v.id?.startsWith('tg-') &&
+          !usedThumbs.has(src)
+        );
       });
       if (uniqueFallback?.default_thumb?.src) {
         thumb = uniqueFallback.default_thumb.src;

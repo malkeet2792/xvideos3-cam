@@ -102,14 +102,16 @@ export async function getMainPageTargetFeed(
   const seenIds = new Set<string>();
   const pool: UnifiedVideo[] = [];
 
-  if (safePage === 1) {
-    const tgVideos = await fetchTelegramVideos(24);
-    for (const tg of tgVideos) {
-      if (!seenIds.has(tg.id)) {
-        seenIds.add(tg.id);
-        pool.push(tg);
-      }
+  const tgLimit = 15;
+  const tgOffset = (safePage - 1) * tgLimit;
+  const tgVideos = await fetchTelegramVideos(tgLimit, tgOffset);
+  for (const tg of tgVideos) {
+    if (!seenIds.has(tg.id)) {
+      seenIds.add(tg.id);
+      pool.push(tg);
     }
+  }
+  if (safePage === 1) {
     for (const p of getPinnedVideos()) {
       if (!seenIds.has(p.id)) {
         seenIds.add(p.id);

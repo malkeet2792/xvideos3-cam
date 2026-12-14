@@ -103,42 +103,37 @@ async function fetchSampleThumbs(query: string, perPage = 6): Promise<string[]> 
   }
 }
 
-async function resolveCategoryList(
+function assignCategoryList(
   names: string[],
   usedUrls: Set<string>,
   fallbackPool: string[]
-): Promise<CatalogCategoryItem[]> {
+): CatalogCategoryItem[] {
   const items: CatalogCategoryItem[] = [];
-  const batchSize = 18;
+  let cursor = 0;
 
-  for (let i = 0; i < names.length; i += batchSize) {
-    const slice = names.slice(i, i + batchSize);
-    const batchResults = await Promise.all(
-      slice.map((name) => fetchSampleThumbs(normalizeCategoryQuery(name), 3))
-    );
+  for (const name of names) {
+    const slug = toCategorySlug(name);
+    const query = normalizeCategoryQuery(name);
+    let chosen = "";
 
-    slice.forEach((name, idx) => {
-      const slug = toCategorySlug(name);
-      const query = normalizeCategoryQuery(name);
-      const candidates = batchResults[idx] || [];
-
-      let chosen = candidates.find((u) => !usedUrls.has(u)) || '';
-      if (!chosen) {
-        chosen =
-          fallbackPool.find((u) => !usedUrls.has(u)) ||
-          candidates[0] ||
-          fallbackPool[0] ||
-          '';
+    while (cursor < fallbackPool.length) {
+      const candidate = fallbackPool[cursor++];
+      if (candidate && !usedUrls.has(candidate)) {
+        chosen = candidate;
+        break;
       }
-      if (chosen) usedUrls.add(chosen);
+    }
+    if (!chosen && fallbackPool.length > 0) {
+      chosen = fallbackPool[items.length % fallbackPool.length];
+    }
+    if (chosen) usedUrls.add(chosen);
 
-      items.push({
-        name,
-        slug,
-        query,
-        thumb: chosen,
-        image: chosen,
-      });
+    items.push({
+      name,
+      slug,
+      query,
+      thumb: chosen,
+      image: chosen,
     });
   }
 
@@ -150,22 +145,19 @@ export async function buildHomepageCatalog(): Promise<{
   groupedSections: CatalogSection[];
 }> {
   const usedUrls = new Set<string>();
-  const [desiPool, globalPool] = await Promise.all([
-    fetchSampleThumbs('indian desi', 60),
-    fetchSampleThumbs('hd porn', 90),
+  const [desiPool, bhabhiPool, globalPool] = await Promise.all([
+    fetchSampleThumbs("indian desi", 60),
+    fetchSampleThumbs("indian bhabhi", 60),
+    fetchSampleThumbs("hd porn", 60),
   ]);
-  const fallbackPool = [...desiPool, ...globalPool];
+  const fallbackPool = Array.from(new Set([...desiPool, ...bhabhiPool, ...globalPool]));
 
-  const preExisting = await resolveCategoryList(ALL_CATEGORIES, usedUrls, fallbackPool);
+  const preExisting = assignCategoryList(ALL_CATEGORIES, usedUrls, fallbackPool);
 
-  const groupedSections: CatalogSection[] = [];
-  for (const section of CATEGORY_DIRECTORY_SECTIONS) {
-    const sectionItems = await resolveCategoryList(section.categories, usedUrls, fallbackPool);
-    groupedSections.push({
-      title: section.title,
-      items: sectionItems,
-    });
-  }
+  const groupedSections: CatalogSection[] = CATEGORY_DIRECTORY_SECTIONS.map((section) => ({
+    title: section.title,
+    items: assignCategoryList(section.categories, usedUrls, fallbackPool),
+  }));
 
   return {
     preExisting,
