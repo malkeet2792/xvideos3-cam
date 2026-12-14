@@ -1,7 +1,6 @@
-import { fastApiFetch } from "../../lib/fastFetch";
 import { NextResponse } from 'next/server';
 
-export const revalidate = 1800;
+export const dynamic = 'force-dynamic';
 
 function escapeXml(str: string): string {
   return String(str || '')
@@ -17,28 +16,36 @@ export async function GET() {
   const allVideos: any[] = [];
   const seen = new Set<string>();
 
-  for (const q of queries) {
-    try {
-      const order = q === 'most-popular' ? 'most-popular' : 'latest';
-      const queryTerm = q === 'most-popular' ? 'all' : q;
-      const res = await fetch(
-        `https://www.eporner.com/api/v2/video/search/?query=${encodeURIComponent(
-          queryTerm
-        )}&per_page=50&page=1&order=${order}&lq=0&thumbsize=big&format=json`,
-        { next: { revalidate: 1800 } }
-      );
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data.videos)) {
-          for (const v of data.videos) {
-            if (v?.id && v?.title && v?.default_thumb?.src && !seen.has(v.id)) {
-              seen.add(v.id);
-              allVideos.push(v);
-            }
+  const results = await Promise.all(
+    queries.map(async (q) => {
+      try {
+        const order = q === 'most-popular' ? 'most-popular' : 'latest';
+        const queryTerm = q === 'most-popular' ? 'all' : q;
+        const res = await fetch(
+          `https://www.eporner.com/api/v2/video/search/?query=${encodeURIComponent(
+            queryTerm
+          )}&per_page=50&page=1&order=${order}&lq=0&thumbsize=big&format=json`,
+          {
+            next: { revalidate: 1800 },
+            signal: AbortSignal.timeout(4000),
           }
-        }
+        );
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data?.videos) ? data.videos : [];
+      } catch {
+        return [];
       }
-    } catch {}
+    })
+  );
+
+  for (const list of results) {
+    for (const v of list) {
+      if (v?.id && v?.title && v?.default_thumb?.src && !seen.has(v.id)) {
+        seen.add(v.id);
+        allVideos.push(v);
+      }
+    }
   }
 
   const itemsXml = allVideos
