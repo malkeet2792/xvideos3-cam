@@ -1,3 +1,4 @@
+import { fetchTelegramVideoById } from '../../../lib/telegramFeed';
 import { fastApiFetch } from "../../lib/fastFetch";
 import ExoNativeAd from '../../components/ExoNativeAd';
 import AdaptiveNarrowSearch from '../../components/AdaptiveNarrowSearch';
@@ -30,6 +31,10 @@ interface EpornerVideo {
 }
 
 async function fetchEpornerVideo(id: string): Promise<EpornerVideo | null> {
+  if (id.startsWith('tg-')) {
+    const tg = await fetchTelegramVideoById(id);
+    return tg as unknown as EpornerVideo | null;
+  }
   try {
     const res = await fetch(
       `https://www.eporner.com/api/v2/video/id/?id=${encodeURIComponent(id)}&thumbsize=big&format=json`,

@@ -119,6 +119,18 @@ export default function VastPreRollPlayer({
   }
 
   if (phase === 'video') {
+    if (embedUrl.startsWith('/api/tg-stream/')) {
+      return (
+        <video
+          src={embedUrl}
+          poster={poster}
+          controls
+          autoPlay
+          playsInline
+          className="w-full h-full object-contain bg-black"
+        />
+      );
+    }
     return (
       <iframe
         src={embedUrl}
