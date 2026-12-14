@@ -1,3 +1,4 @@
+import { isBlockedVideoId } from "../../../../lib/blockedVideos";
 import { NextRequest, NextResponse } from 'next/server';
 
 const BROWSER_HEADERS = {
@@ -81,6 +82,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  if (isBlockedVideoId(id)) return new Response(JSON.stringify({ error: "Removed" }), { status: 404, headers: { "Content-Type": "application/json" } });
   const cleanId = decodeURIComponent(id || '').trim();
   if (!cleanId) {
     return NextResponse.json({ url: null }, { status: 400 });

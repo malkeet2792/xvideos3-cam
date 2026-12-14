@@ -1,3 +1,4 @@
+import { BLOCKED_VIDEO_IDS } from "../../../lib/blockedVideos";
 import { fastApiFetch } from "../../lib/fastFetch";
 import type { Metadata } from 'next';
 import HomeClient from '../../HomeClient';
@@ -18,7 +19,7 @@ async function getPornstarVideos(slug: string, page: number): Promise<StoredVide
     );
     if (!res.ok) return [];
     const data = await res.json();
-    return Array.isArray(data.videos) ? data.videos : [];
+    return Array.isArray(data.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || "")))) ? data.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))) : [];
   } catch {
     return [];
   }

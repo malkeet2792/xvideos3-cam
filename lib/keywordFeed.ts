@@ -1,3 +1,4 @@
+import { BLOCKED_VIDEO_IDS } from "../lib/blockedVideos";
 import manualVideos from '../data/manual-videos.json';
 
 export interface UnifiedVideo {
@@ -134,7 +135,7 @@ async function fetchEpornerDeduped(
 
   const promise = fetcher()
     .then((result) => {
-      if (result.videos.length > 0) {
+      if (result.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).length > 0) {
         if (warmEpornerCache.size > 600) {
           const firstKey = warmEpornerCache.keys().next().value;
           if (firstKey) warmEpornerCache.delete(firstKey);
@@ -186,7 +187,7 @@ async function queryEpornerApiRawUncached(
       }
       if (!res.ok) return { videos: [], totalPages: 0 };
       const data = await res.json();
-      const videos = normalizeEpornerVideos(data?.videos, cleanQuery);
+      const videos = normalizeEpornerVideos(data?.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))), cleanQuery);
       const totalPages = Math.max(0, Number(data?.total_pages) || 0);
       return { videos, totalPages };
     } catch {
@@ -228,8 +229,8 @@ export async function searchUnifiedVideos(
 
   // 1. Primary exact query
   const primary = await queryEpornerApiRaw(cleanQuery, safePage, order, perPage);
-  if (primary.videos.length > 0) {
-    return primary.videos.slice(0, perPage);
+  if (primary.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).length > 0) {
+    return primary.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).slice(0, perPage);
   }
 
   // 2. Wrapped page / alternate sort if user paginated beyond totalPages
@@ -238,8 +239,8 @@ export async function searchUnifiedVideos(
     const altOrder = sortOrders[safePage % sortOrders.length];
     const wrappedPage = ((safePage - 1) % primary.totalPages) + 1;
     const secondary = await queryEpornerApiRaw(cleanQuery, wrappedPage, altOrder, perPage);
-    if (secondary.videos.length > 0) {
-      return secondary.videos.slice(0, perPage);
+    if (secondary.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).length > 0) {
+      return secondary.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).slice(0, perPage);
     }
   }
 
@@ -251,15 +252,15 @@ export async function searchUnifiedVideos(
 
   if (meaningfulToken && meaningfulToken.toLowerCase() !== cleanQuery.toLowerCase()) {
     const tokenRes = await queryEpornerApiRaw(meaningfulToken, safePage, 'most-popular', perPage);
-    if (tokenRes.videos.length > 0) {
-      return tokenRes.videos.slice(0, perPage);
+    if (tokenRes.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).length > 0) {
+      return tokenRes.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).slice(0, perPage);
     }
   }
 
   // 4. Guaranteed warm fallback pool so no category page ever opens empty
   const guaranteed = await queryEpornerApiRaw('indian desi', ((safePage - 1) % 5) + 1, 'most-popular', perPage);
-  if (guaranteed.videos.length > 0) {
-    return guaranteed.videos.slice(0, perPage);
+  if (guaranteed.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).length > 0) {
+    return guaranteed.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).slice(0, perPage);
   }
 
   return getPinnedVideos().slice(0, perPage);

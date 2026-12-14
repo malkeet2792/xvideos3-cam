@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { isBlockedVideoId } from "../../../lib/blockedVideos";
 import { fetchTelegramVideoById } from '../../../lib/telegramFeed';
 import { fastApiFetch } from "../../lib/fastFetch";
 import ExoNativeAd from '../../components/ExoNativeAd';
@@ -31,6 +33,7 @@ interface EpornerVideo {
 }
 
 async function fetchEpornerVideo(id: string): Promise<EpornerVideo | null> {
+  if (isBlockedVideoId(id)) return null;
   if (id.startsWith('tg-')) {
     const tg = await fetchTelegramVideoById(id);
     return tg as unknown as EpornerVideo | null;
@@ -118,6 +121,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  if (isBlockedVideoId(id)) notFound();
   const video = await fetchEpornerVideo(id);
   const { cleanTitle, pageTitle, metaDescription, thumbUrl, shouldIndex } = buildWatchSeo(video, id);
   const canonicalUrl = `https://indiansexvideo.tv/watch/${encodeURIComponent(id)}`;

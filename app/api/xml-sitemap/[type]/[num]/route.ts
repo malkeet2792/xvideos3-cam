@@ -1,3 +1,4 @@
+import { BLOCKED_VIDEO_IDS } from "../../../../../lib/blockedVideos";
 import { NextResponse } from 'next/server';
 import crawlIndex from '../../../../../data/crawl-index.json';
 

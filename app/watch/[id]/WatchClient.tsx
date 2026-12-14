@@ -1,3 +1,4 @@
+import { isBlockedVideoId } from "../../../lib/blockedVideos";
 'use client';
 import { fastApiFetch } from "../../lib/fastFetch";
 import ExoNativeAd from '../../components/ExoNativeAd';
@@ -249,7 +250,7 @@ export default function WatchClient({
 
       try {
         const directRes = await fetch(
-          `https://www.eporner.com/api/v2/video/id/?id=${encodeURIComponent(id)}&thumbsize=big&format=json`
+          `https://www.eporner.com/api/v2/video/id/?id=${encodeURIComponent(isBlockedVideoId(id) ? "" : id)}&thumbsize=big&format=json`
         );
         if (directRes.ok) {
           const directData: WatchVideo = await directRes.json();

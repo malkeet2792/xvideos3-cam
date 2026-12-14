@@ -1,3 +1,4 @@
+import { BLOCKED_VIDEO_IDS } from "../lib/blockedVideos";
 'use client';
 import { fastApiFetch } from "./lib/fastFetch";
 import ExoNativeAd from './components/ExoNativeAd';
@@ -207,7 +208,7 @@ async function fetchVideos(
     );
     if (direct.ok) {
       const data = await direct.json();
-      return Array.isArray(data.videos) ? (data.videos as Video[]).filter(validThumb) : [];
+      return Array.isArray(data.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || "")))) ? (data.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))) as Video[]).filter(validThumb) : [];
     }
   } catch {}
 
@@ -225,8 +226,8 @@ async function fetchRandomTopicReels(
       )}&per_page=8&page=${pageNum}&order=${encodeURIComponent(order)}&lq=1&thumbsize=big&format=json`, 1800);
     if (direct.ok) {
       const data = await direct.json();
-      if (Array.isArray(data.videos) && data.videos.length > 0) {
-        return (data.videos as Video[])
+      if (Array.isArray(data.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || "")))) && data.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).length > 0) {
+        return (data.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))) as Video[])
           .filter(validThumb)
           .map((v) => ({ ...v, _topic: topic }));
       }

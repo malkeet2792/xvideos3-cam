@@ -1,3 +1,4 @@
+import { isBlockedVideoId } from "../../../../lib/blockedVideos";
 import { fastApiFetch } from "../../../lib/fastFetch";
 import { NextResponse } from 'next/server';
 
@@ -6,6 +7,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  if (isBlockedVideoId(id)) return new Response(JSON.stringify({ error: "Removed" }), { status: 404, headers: { "Content-Type": "application/json" } });
 
   try {
     const res = await fetch(

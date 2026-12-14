@@ -1,3 +1,4 @@
+import { BLOCKED_VIDEO_IDS } from "../../lib/blockedVideos";
 'use client';
 import { fastApiFetch } from "../lib/fastFetch";
 import ReelsVastAd from '../ReelsVastAd';
@@ -313,8 +314,8 @@ async function fetchReelsFromEpornerApi(
       )}&per_page=16&page=${pageNum}&order=${order}&lq=0&thumbsize=big&format=json`, 1800);
     if (direct.ok) {
       const data = await direct.json();
-      return Array.isArray(data?.videos)
-        ? (data.videos as ReelVideo[]).filter(validThumb)
+      return Array.isArray(data?.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))))
+        ? (data.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))) as ReelVideo[]).filter(validThumb)
         : [];
     }
   } catch {}
