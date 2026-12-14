@@ -178,6 +178,7 @@ export default function VideoCard({
   }, [isPreviewing, frames.length]);
 
   const activePrimary = frames[fallbackIdx] || primary;
+  const isTelegram = Boolean(video.id?.startsWith('tg-') || activePrimary.includes('/api/tg-thumb'));
   if (!activePrimary) return null;
 
   const durationText = formatDuration(video.length_sec, video.length_min);
@@ -203,7 +204,7 @@ export default function VideoCard({
       <div className="relative w-full aspect-video bg-[#111] overflow-hidden rounded-lg border border-gray-800/70">
         <div
           className={`w-full h-full transition-transform duration-100 ease-out will-change-transform ${
-            isPreviewing ? 'scale-[1.06]' : 'group-hover:scale-[1.06]'
+            isTelegram ? '' : isPreviewing ? 'scale-[1.06]' : 'group-hover:scale-[1.06]'
           }`}
           onErrorCapture={() => {
             if (fallbackIdx + 1 < frames.length) {
@@ -211,7 +212,7 @@ export default function VideoCard({
             }
           }}
         >
-          <SmartThumbnail src={activePrimary} alt={video.title} priority={priority} />
+          <SmartThumbnail src={activePrimary} alt={video.title} priority={priority} noZoom={isTelegram} />
 
           {activePreviewSrc && activePreviewSrc !== primary && (
             <img

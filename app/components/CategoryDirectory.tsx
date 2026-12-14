@@ -28,7 +28,7 @@ export default function CategoryDirectory({
               href={`/category/${cat.slug}`}
               className="group relative aspect-video w-full rounded-xl overflow-hidden bg-[#141414] border border-gray-800 hover:border-[#FF9900] transition block"
             >
-              {cat.thumb && <SmartThumbnail src={cat.thumb} alt={`${cat.name} Videos - IndianSexVideo.tv`} />}
+              {cat.thumb && <SmartThumbnail src={cat.thumb} alt={`${cat.name} Videos - IndianSexVideo.tv`} className="scale-[1.12]" />}
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex items-end p-2.5 pointer-events-none">
                 <span className="text-white group-hover:text-[#FF9900] font-black text-xs sm:text-sm leading-tight truncate">
                   {cat.name}
@@ -66,7 +66,7 @@ export default function CategoryDirectory({
                     href={`/category/${cat.slug}`}
                     className="group relative aspect-video w-full rounded-xl overflow-hidden bg-[#141414] border border-gray-800 hover:border-[#FF9900] transition block"
                   >
-                    {cat.thumb && <SmartThumbnail src={cat.thumb} alt={`${cat.name} Videos - IndianSexVideo.tv`} />}
+                    {cat.thumb && <SmartThumbnail src={cat.thumb} alt={`${cat.name} Videos - IndianSexVideo.tv`} className="scale-[1.12]" />}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex items-end p-2.5 pointer-events-none">
                       <span className="text-white group-hover:text-[#FF9900] font-black text-xs sm:text-sm leading-tight truncate">
                         {cat.name}

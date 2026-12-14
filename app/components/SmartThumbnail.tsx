@@ -101,17 +101,20 @@ export default function SmartThumbnail({
   alt,
   className = '',
   priority = false,
+  noZoom = false,
 }: {
   src: string;
   alt: string;
   className?: string;
   priority?: boolean;
+  noZoom?: boolean;
 }) {
+  const skipZoom = noZoom || src.includes('/api/tg-thumb');
   const [zoom, setZoom] = useState<number>(() => readPersistedZoom(src) || 1.02);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
-    if (!src) return;
+    if (!src || skipZoom) return;
     const cached = readPersistedZoom(src);
     if (cached !== undefined) {
       setZoom(cached);
@@ -191,6 +194,25 @@ export default function SmartThumbnail({
       observer?.disconnect();
     };
   }, [src, priority]);
+
+  if (skipZoom) {
+    return (
+      <div className="relative w-full h-full overflow-hidden bg-black flex items-center justify-center">
+        <img
+          ref={imgRef}
+          src={src}
+          alt={alt}
+          width={320}
+          height={180}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
+          decoding={priority ? 'sync' : 'async'}
+          referrerPolicy="no-referrer"
+          className={`w-full h-full object-contain object-center ${className}`}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="relative w-full h-full overflow-hidden">
