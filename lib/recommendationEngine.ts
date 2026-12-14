@@ -1,4 +1,4 @@
-import { fetchTelegramVideos } from './telegramFeed';
+import { fetchTelegramVideos, searchTelegramVideos, fetchAllTelegramPool } from './telegramFeed';
 import { fetchLearnedSearchVideos } from '../app/lib/clickLearning';
 import {
   searchUnifiedVideos,
@@ -86,51 +86,52 @@ export async function getMainPageTargetFeed(
   page: number = 1,
   perPage: number = 30
 ): Promise<UnifiedVideo[]> {
-  const seed = getHourlySeed();
   const safePage = Math.max(1, page);
+  const safePerPage = Math.max(1, perPage);
+  const tgOffset = (safePage - 1) * safePerPage;
 
-  const primaryTarget =
-    WEBSITE_TARGET_KEYWORDS[(seed + safePage - 1) % WEBSITE_TARGET_KEYWORDS.length];
-  const secondaryTarget =
-    WEBSITE_TARGET_KEYWORDS[(seed + safePage + 4) % WEBSITE_TARGET_KEYWORDS.length];
-
-  const [batch1, batch2] = await Promise.all([
-    searchUnifiedVideos(primaryTarget, safePage, 20, ''),
-    searchUnifiedVideos(secondaryTarget, Math.max(1, Math.ceil(safePage / 2)), 16, ''),
-  ]);
-
+  // 1. Load ALL Telegram uploaded videos first (all 30 slots per page until Telegram videos finish)
+  const tgVideos = await fetchTelegramVideos(safePerPage, tgOffset);
   const seenIds = new Set<string>();
   const pool: UnifiedVideo[] = [];
 
-  const tgLimit = 15;
-  const tgOffset = (safePage - 1) * tgLimit;
-  const tgVideos = await fetchTelegramVideos(tgLimit, tgOffset);
   for (const tg of tgVideos) {
     if (!seenIds.has(tg.id)) {
       seenIds.add(tg.id);
       pool.push(tg);
     }
   }
-  if (safePage === 1) {
-    for (const p of getPinnedVideos()) {
-      if (!seenIds.has(p.id)) {
-        seenIds.add(p.id);
-        pool.push(p);
-      }
-    }
+
+  // Return immediately when Telegram videos fill the page (zero external API wait)
+  if (pool.length >= safePerPage) {
+    return pool.slice(0, safePerPage);
   }
 
+  // 2. Only once all Telegram videos finish, fill remaining slots with external videos
+  const remaining = safePerPage - pool.length;
+  const seed = getHourlySeed();
+  const primaryTarget =
+    WEBSITE_TARGET_KEYWORDS[(seed + safePage - 1) % WEBSITE_TARGET_KEYWORDS.length];
+  const secondaryTarget =
+    WEBSITE_TARGET_KEYWORDS[(seed + safePage + 4) % WEBSITE_TARGET_KEYWORDS.length];
+
+  const [batch1, batch2] = await Promise.all([
+    searchUnifiedVideos(primaryTarget, safePage, remaining + 8, ""),
+    searchUnifiedVideos(secondaryTarget, Math.max(1, Math.ceil(safePage / 2)), remaining + 8, ""),
+  ]);
+
   const maxLen = Math.max(batch1.length, batch2.length);
-  for (let i = 0; i < maxLen; i++) {
+  for (let i = 0; i < maxLen && pool.length < safePerPage; i++) {
     for (const batch of [batch1, batch2]) {
       const item = batch[i];
       if (!item?.id || seenIds.has(item.id)) continue;
       seenIds.add(item.id);
       pool.push(item);
+      if (pool.length >= safePerPage) break;
     }
   }
 
-  return pool.slice(0, perPage);
+  return pool.slice(0, safePerPage);
 }
 
 export async function getIntelligentSearchResults(
@@ -206,18 +207,110 @@ export async function getIntelligentSearchResults(
   return finalPool.slice(0, perPage).map((entry) => entry.video);
 }
 
+function deterministicPairHash(seedA: string, seedB: string): number {
+  const str = `${seedA}::${seedB}`;
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) / 4294967295;
+}
+
 export async function getRelevantWatchVideos(
   clickedTitle: string,
-  clickedKeywords: string = '',
-  excludeId: string = '',
+  clickedKeywords: string = "",
+  excludeId: string = "",
   page: number = 1,
   perPage: number = 25
 ): Promise<UnifiedVideo[]> {
+  const safePage = Math.max(1, page);
+  const safePerPage = Math.max(1, perPage);
+  const startIdx = (safePage - 1) * safePerPage;
+  const endIdx = startIdx + safePerPage;
+
+  // If user clicked a Telegram video, show ONLY distinct similar Telegram videos first,
+  // and only once Telegram videos run out, show the most resembling external videos.
+  if (excludeId.startsWith("tg-")) {
+    const allTg = await fetchAllTelegramPool(2000);
+    const cleanExcludeTitle = clickedTitle.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const refWords = new Set(
+      `${clickedTitle} ${clickedKeywords}`
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .split(/\s+/)
+        .filter((w) => w.length >= 3 && !STOP_WORDS.has(w) && !/^d+$/.test(w))
+    );
+
+    const genericWords = new Set(["indian", "desi", "viral", "mms", "amateur", "hindi"]);
+    const specificWords = Array.from(refWords).filter((w) => !genericWords.has(w));
+
+    const scoredTg: Array<{ video: UnifiedVideo; score: number }> = [];
+    const seenTgTitles = new Set<string>(cleanExcludeTitle ? [cleanExcludeTitle] : []);
+
+    for (const cand of allTg) {
+      if (!cand?.id || cand.id === excludeId) continue;
+      const normTitle = (cand.title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      if (normTitle && seenTgTitles.has(normTitle)) continue;
+      if (normTitle) seenTgTitles.add(normTitle);
+
+      const hay = `${cand.title || ""} ${cand.keywords || ""}`.toLowerCase();
+      let score = 0;
+
+      // Strong boost for matching specific actions, names, or niches from the clicked video
+      for (const sw of specificWords) {
+        if (hay.includes(sw)) score += 25;
+      }
+      for (const rw of refWords) {
+        if (!genericWords.has(rw) && hay.includes(rw)) score += 10;
+      }
+
+      // Deterministic per-clicked-video jitter so every different video clicked gets a distinct lineup
+      score += deterministicPairHash(excludeId, cand.id) * 18;
+
+      scoredTg.push({ video: cand, score });
+    }
+
+    scoredTg.sort((a, b) => b.score - a.score);
+
+    // Case A: Enough Telegram videos exist to fill this entire page
+    if (scoredTg.length >= endIdx) {
+      return scoredTg.slice(startIdx, endIdx).map((s) => s.video);
+    }
+
+    // Case B: Partial Telegram videos remain on this page -> show remaining Telegram videos first,
+    // then fill remaining slots with most resembling external videos
+    const tgSlice =
+      startIdx < scoredTg.length ? scoredTg.slice(startIdx).map((s) => s.video) : [];
+    const externalOffsetCount = Math.max(0, startIdx - scoredTg.length);
+    const neededExternal = safePerPage - tgSlice.length;
+    const extPage = Math.floor(externalOffsetCount / safePerPage) + 1;
+
+    const externalSimilar = (await getSimilarIndianVideos(
+      clickedTitle,
+      clickedKeywords,
+      excludeId,
+      extPage,
+      neededExternal + 10
+    )) as UnifiedVideo[];
+
+    const seenIds = new Set<string>([excludeId, ...tgSlice.map((v) => v.id)]);
+    const combined: UnifiedVideo[] = [...tgSlice];
+    for (const ext of externalSimilar) {
+      if (!ext?.id || seenIds.has(ext.id)) continue;
+      seenIds.add(ext.id);
+      combined.push(ext);
+      if (combined.length >= safePerPage) break;
+    }
+
+    return combined.slice(0, safePerPage);
+  }
+
   return (await getSimilarIndianVideos(
     clickedTitle,
     clickedKeywords,
     excludeId,
-    page,
-    perPage
+    safePage,
+    safePerPage
   )) as UnifiedVideo[];
 }

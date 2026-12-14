@@ -59,9 +59,32 @@ export const NARROW_SEARCH_TERMS = [
   'desi couple',
 ] as const;
 
+export const EXTRA_DIRECTORY_CATEGORIES: string[] = [
+  "Web Series", "Viral Desi MMS",
+  "Amateur", "Homemade", "Couple", "POV", "Hardcore", "Compilation",
+  "Solo", "Public", "Outdoor", "Hotel", "Housewives", "Office",
+  "Asian", "Japanese", "Latina", "Ebony", "Interracial", "Bisexual",
+  "Gay", "Lesbian", "Shemale",
+  "Babe", "Teen 18+", "MILF", "Mature", "Older Men", "BBW",
+  "Petite", "Big Tits", "Small Tits", "Big Ass", "Blonde", "Brunette", "Redhead",
+  "Blowjob", "Handjob", "Footjob", "Anal", "Double Penetration", "Fisting",
+  "Creampie", "Cumshot", "Squirt", "Bukkake", "Masturbation", "Toys",
+  "Threesome", "Group Sex", "Orgy", "Swinger",
+  "Underwater", "Cosplay", "Uniform", "Nurses", "Doctor", "Students",
+  "College", "Massage", "Lingerie", "Striptease", "BDSM", "Bondage",
+  "Fetish", "Sleep", "Webcam", "ASMR", "For Women", "Pornstar", "Vintage", "Hentai",
+  "4K Porn", "1080p HD", "60 FPS", "HD Sex", "VR Porn",
+];
+
 export const ALL_CATEGORIES: string[] = dedupeCaseInsensitive([
   ...HOMEPAGE_CATEGORIES,
   ...NARROW_SEARCH_TERMS,
+]);
+
+export const ALL_SITE_CATEGORIES: string[] = dedupeCaseInsensitive([
+  ...HOMEPAGE_CATEGORIES,
+  ...NARROW_SEARCH_TERMS,
+  ...EXTRA_DIRECTORY_CATEGORIES,
 ]);
 
 export const ALL_PORNSTARS: string[] = [
