@@ -1,4 +1,5 @@
-import { LRUCache } from 'lru-cache';
+import * as LRUModule from 'lru-cache';
+const LRUCache = (LRUModule as unknown as { LRUCache?: typeof LRUModule.LRUCache; default?: typeof LRUModule.LRUCache }).LRUCache || (LRUModule as unknown as { default?: typeof LRUModule.LRUCache }).default!;
 import type { UnifiedVideo } from './keywordFeed';
 
 export interface TelegramVideoRow {

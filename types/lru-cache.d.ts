@@ -7,4 +7,5 @@ declare module 'lru-cache' {
     delete(key: K): boolean;
     clear(): void;
   }
+  export default LRUCache;
 }
