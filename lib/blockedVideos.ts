@@ -1,5 +1,6 @@
 export const BLOCKED_VIDEO_IDS = new Set<string>([
   'AxviUHsVRA4',
+  '75jCi5i8yla',
 ]);
 
 export function isBlockedVideoId(id?: string | null): boolean {
