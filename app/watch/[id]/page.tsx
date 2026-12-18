@@ -78,7 +78,11 @@ function buildWatchSeo(video: EpornerVideo | null, id: string) {
   const isSpam =
     /join\s+(channel|telegram)|vip\s+membership|dm\s+me|t\.me\/|whatsapp|paid\s+video/i.test(rawTitle);
 
-  const shouldIndex = !isGenericOrEmpty && !isSpam;
+  const desiSignalText = `${cleaned} ${video?.keywords || ""} ${video?.description || ""}`;
+  const isDesiIndian =
+    /\b(indian|india|desi|hindi|urdu|bhabhi|aunty|auntie|punjabi|bengali|bangla|tamil|telugu|malayalam|mallu|marathi|gujarati|bhojpuri|haryanvi|kannada|nepali|pakistani|kolkata|delhi|mumbai|jaipur|kerala|chennai|hyderabad|ullu|kooku|altbalaji|web\s*series|saree|salwar|kurti|gaon|village|devar|jija|sali|randi|chudai|suhagrat|honeymoon)\b/i.test(desiSignalText);
+
+  const shouldIndex = !isGenericOrEmpty && !isSpam && isDesiIndian;
   const cleanTitle = (shouldIndex ? cleaned : `Video ${id}`).slice(0, 70);
   const pageTitle = /indian\s*sex\s*video/i.test(cleanTitle) ? cleanTitle : `${cleanTitle} | IndianSexVideo.tv`;
 
