@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { TELEGRAM_INVITE_URL, TelegramLogoSvg } from './components/TelegramBanner';
 
 const AGE_VERIFIED_KEY = 'hubtube_age_verified_18_v1';
 
@@ -113,28 +112,6 @@ export default function AgeGate() {
           </p>
         </div>
 
-        {/* Join Telegram Pop-up Card Underneath Age Gate on Same Screen */}
-        <a
-          href={TELEGRAM_INVITE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block bg-gradient-to-r from-[#0e2433] via-[#13344a] to-[#0e2433] hover:from-[#13344a] hover:to-[#184360] border-2 border-[#229ED9] rounded-3xl p-4 sm:p-5 shadow-2xl text-center transition"
-        >
-          <div className="flex items-center justify-center gap-3.5">
-            <TelegramLogoSvg className="w-12 h-12 sm:w-14 sm:h-14 shrink-0" />
-            <div className="text-left">
-              <div className="text-lg sm:text-xl font-black text-white leading-tight">
-                JOIN TELEGRAM CHANNEL
-              </div>
-              <div className="text-xs text-gray-200 mt-0.5">
-                Get Viral Desi MMS &amp; Direct Links Instantly
-              </div>
-              <div className="text-xs font-mono font-bold text-[#38bdf8] underline break-all mt-0.5">
-                {TELEGRAM_INVITE_URL}
-              </div>
-            </div>
-          </div>
-        </a>
       </div>
     </div>
   );

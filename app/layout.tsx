@@ -5,7 +5,6 @@ import InstantProgressBar from './components/InstantProgressBar';
 import DeferredAdScripts from './DeferredAdScripts';
 import ExoGlobalAds from './ExoGlobalAds';
 import SiteHeader from './components/SiteHeader';
-import TelegramBanner from './components/TelegramBanner';
 import UserIntentTracker from './components/UserIntentTracker';
 import type { Metadata } from 'next';
 import AgeGate from './AgeGate';
@@ -101,7 +100,6 @@ export default function RootLayout({
         />
         <AgeGate />
         <SiteHeader />
-        <TelegramBanner />
         {children}
         <ExoGlobalAds />
         <DeferredAdScripts />
