@@ -1,5 +1,5 @@
+'use client';
 import { buildWatchPath } from "../lib/watchUrl";
-"use client";
 import { BLOCKED_VIDEO_IDS } from "../lib/blockedVideos";
 import { fastApiFetch } from "./lib/fastFetch";
 import ExoNativeAd from './components/ExoNativeAd';
