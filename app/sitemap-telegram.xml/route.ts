@@ -1,3 +1,5 @@
+import { isBlockedVideoId } from '../../lib/blockedVideos';
+
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +17,18 @@ function escapeXml(str: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
+}
+
+function buildWatchPath(id: string, title?: string): string {
+  const slug = (title || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 60)
+    .replace(/-$/g, '');
+  return slug ? `/watch/${slug}-${id}` : `/watch/${id}`;
 }
 
 export async function GET() {
@@ -42,20 +56,26 @@ export async function GET() {
   }
 
   const urlsXml = rows
-    .filter((r) => Number.isInteger(Number(r.msg_id)) && Number(r.msg_id) > 0)
+    .filter(
+      (r) =>
+        Number.isInteger(Number(r.msg_id)) &&
+        Number(r.msg_id) > 0 &&
+        !isBlockedVideoId(`tg-${r.msg_id}`)
+    )
     .map((r) => {
       const id = Number(r.msg_id);
-      const watchUrl = `https://indiansexvideo.tv/watch/tg-${id}`;
+      const rawTitle = r.title || `Indian Desi Video #${id}`;
+      const watchUrl = `https://indiansexvideo.tv${buildWatchPath(`tg-${id}`, rawTitle)}`;
       const thumbUrl = `https://indiansexvideo.tv/api/tg-thumb/${id}`;
       const playerUrl = `https://indiansexvideo.tv/api/tg-stream/${id}`;
-      const title = escapeXml((r.title || `Indian Desi Video #${id}`).slice(0, 100));
-      const desc = escapeXml(`Watch ${r.title || `Indian Desi Video #${id}`} in HD on IndianSexVideo.tv.`);
+      const title = escapeXml(rawTitle.slice(0, 100));
+      const desc = escapeXml(`Watch ${rawTitle} in HD on IndianSexVideo.tv.`);
       const lastmod = r.created_at ? new Date(r.created_at).toISOString() : new Date().toISOString();
       const durationTag =
         Number(r.length_sec) > 0 ? `\n      <video:duration>${Math.round(Number(r.length_sec))}</video:duration>` : '';
 
       return `  <url>
-    <loc>${watchUrl}</loc>
+    <loc>${escapeXml(watchUrl)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

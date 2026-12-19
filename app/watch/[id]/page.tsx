@@ -1,7 +1,6 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { isBlockedVideoId } from "../../../lib/blockedVideos";
 import { fetchTelegramVideoById } from '../../../lib/telegramFeed';
-import { fastApiFetch } from "../../lib/fastFetch";
 import ExoNativeAd from '../../components/ExoNativeAd';
 import AdaptiveNarrowSearch from '../../components/AdaptiveNarrowSearch';
 import SiteFooter from '../../components/SiteFooter';
@@ -9,12 +8,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import VideoCard from '../../VideoCard';
 import VastPreRollPlayer from '../../VastPreRollPlayer';
-import { getRelevantWatchVideos, parseIntentCookie } from '../../../lib/recommendationEngine';
+import { getRelevantWatchVideos } from '../../../lib/recommendationEngine';
 import { type FeedVideo } from '../../../lib/smartFeed';
 
 export const revalidate = 3600;
 const WATCH_NARROW_TERMS = ['indian', 'desi mms', 'bhabhi', 'telugu', 'amateur', 'homemade', 'couple', 'punjabi', 'tamil', 'mallu'];
-
 
 interface EpornerVideo {
   id: string;
@@ -30,6 +28,29 @@ interface EpornerVideo {
   embed?: string;
   default_thumb?: { src?: string };
   thumbs?: Array<{ src?: string }>;
+}
+
+function extractVideoId(rawParam: string): string {
+  const decoded = decodeURIComponent(rawParam || '').trim();
+  const tgSuffix = decoded.match(/(?:^|-)(tg-\d+)$/i);
+  if (tgSuffix) return tgSuffix[1].toLowerCase();
+  if (decoded.includes('-')) {
+    const parts = decoded.split('-');
+    return parts[parts.length - 1];
+  }
+  return decoded;
+}
+
+function buildWatchPath(id: string, title?: string): string {
+  const slug = (title || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 60)
+    .replace(/-$/g, '');
+  return slug ? `/watch/${slug}-${id}` : `/watch/${id}`;
 }
 
 async function fetchEpornerVideo(id: string): Promise<EpornerVideo | null> {
@@ -124,11 +145,13 @@ export async function generateMetadata({
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
-  const { id } = await params;
+  const { id: rawParam } = await params;
+  const id = extractVideoId(rawParam);
   if (isBlockedVideoId(id)) notFound();
   const video = await fetchEpornerVideo(id);
   const { cleanTitle, pageTitle, metaDescription, thumbUrl, shouldIndex } = buildWatchSeo(video, id);
-  const canonicalUrl = `https://indiansexvideo.tv/watch/${encodeURIComponent(id)}`;
+  const watchPath = shouldIndex ? buildWatchPath(id, cleanTitle) : `/watch/${encodeURIComponent(id)}`;
+  const canonicalUrl = `https://indiansexvideo.tv${watchPath}`;
 
   return {
     robots: shouldIndex ? { index: true, follow: true } : { index: false, follow: true },
@@ -163,12 +186,20 @@ export default async function WatchPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ page?: string }>;
 }) {
-  const { id } = await params;
+  const { id: rawParam } = await params;
+  const id = extractVideoId(rawParam);
+  if (isBlockedVideoId(id)) notFound();
+
   const sp = await searchParams;
   const relatedPage = Math.max(1, Number(sp?.page) || 1);
 
   const video = await fetchEpornerVideo(id);
-  const { cleanTitle, pageTitle, metaDescription, thumbUrl } = buildWatchSeo(video, id);
+  const { cleanTitle, pageTitle, metaDescription, thumbUrl, shouldIndex } = buildWatchSeo(video, id);
+
+  const canonicalPath = shouldIndex ? buildWatchPath(id, cleanTitle) : `/watch/${id}`;
+  if (shouldIndex && relatedPage === 1 && decodeURIComponent(rawParam) !== canonicalPath.replace('/watch/', '')) {
+    permanentRedirect(canonicalPath);
+  }
 
   const similarVideos: FeedVideo[] = (await getRelevantWatchVideos(
     cleanTitle,
@@ -196,7 +227,7 @@ export default async function WatchPage({
     uploadDate: toIsoUploadDate(video?.added),
     duration: toIsoDuration(video?.length_sec),
     embedUrl,
-    contentUrl: `https://indiansexvideo.tv/watch/${encodeURIComponent(id)}`,
+    contentUrl: `https://indiansexvideo.tv${canonicalPath}`,
   };
 
   return (
@@ -211,7 +242,7 @@ export default async function WatchPage({
       <ExoNativeAd position="top" />
 
       <main className="max-w-7xl mx-auto px-4 py-6">
-<section className="mt-5">
+        <section className="mt-5">
           <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden border border-gray-800 shadow-lg">
             <VastPreRollPlayer embedUrl={embedUrl} title={pageTitle} poster={thumbUrl} />
           </div>
@@ -238,7 +269,8 @@ export default async function WatchPage({
             {keywordList.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-2">
                 {keywordList.map((tag) => (
-                  <Link prefetch={false}
+                  <Link
+                    prefetch={false}
                     key={tag}
                     href={`/?q=${encodeURIComponent(tag)}`}
                     className="text-xs bg-[#1a1a1a] hover:bg-[#FF9900] hover:text-black text-gray-300 px-3 py-1 rounded-full border border-gray-800 transition"
@@ -261,7 +293,14 @@ export default async function WatchPage({
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-7">
             {similarVideos.map((item) => (
-              <Link prefetch={false} key={item.id} href={`/watch/${item.id}`} data-video-title={item.title || ''} data-video-keywords={item.keywords || ''} className="block">
+              <Link
+                prefetch={false}
+                key={item.id}
+                href={buildWatchPath(item.id, item.title)}
+                data-video-title={item.title || ''}
+                data-video-keywords={item.keywords || ''}
+                className="block"
+              >
                 <VideoCard video={item as never} />
               </Link>
             ))}
@@ -269,8 +308,9 @@ export default async function WatchPage({
 
           <div className="mt-8 flex justify-center items-center gap-3">
             {relatedPage > 1 && (
-              <Link prefetch={false}
-                href={`/watch/${encodeURIComponent(id)}?page=${relatedPage - 1}`}
+              <Link
+                prefetch={false}
+                href={`${canonicalPath}?page=${relatedPage - 1}`}
                 className="active:scale-95 px-6 py-2.5 bg-[#222] hover:bg-[#FF9900] hover:text-black rounded-full font-bold text-sm transition"
               >
                 ← Prev
@@ -279,8 +319,9 @@ export default async function WatchPage({
             <span className="px-4 py-2 bg-[#161616] rounded-full text-xs font-bold text-[#FF9900]">
               Page {relatedPage}
             </span>
-            <Link prefetch={false}
-              href={`/watch/${encodeURIComponent(id)}?page=${relatedPage + 1}`}
+            <Link
+              prefetch={false}
+              href={`${canonicalPath}?page=${relatedPage + 1}`}
               className="active:scale-95 px-6 py-2.5 bg-[#222] hover:bg-[#FF9900] hover:text-black rounded-full font-bold text-sm transition"
             >
               Next →

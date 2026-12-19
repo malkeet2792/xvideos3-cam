@@ -1,3 +1,4 @@
+import { buildWatchPath } from "../lib/watchUrl";
 import Link from 'next/link';
 import crawlIndex from '../data/crawl-index.json';
 
@@ -64,7 +65,7 @@ export default function RelatedVideos({
         {picked.map((video) => (
           <Link prefetch={false}
             key={video.id}
-            href={`/watch/${encodeURIComponent(video.id)}`}
+            href={buildWatchPath(video.id, (video as { title?: string }).title)}
             className="group overflow-hidden rounded-lg border border-zinc-800/80 bg-zinc-900/60 transition hover:border-amber-500/50 hover:bg-zinc-900"
           >
             {video.i ? (

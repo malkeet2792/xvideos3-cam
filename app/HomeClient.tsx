@@ -1,3 +1,4 @@
+import { buildWatchPath } from "../lib/watchUrl";
 "use client";
 import { BLOCKED_VIDEO_IDS } from "../lib/blockedVideos";
 import { fastApiFetch } from "./lib/fastFetch";
@@ -882,7 +883,7 @@ export default function HomeClient({
             <>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
                 {videos.slice(0, 15).map((v, idx) => (
-            <Link prefetch={false} key={v.id} href={`/watch/${v.id}`} onClick={scrollTopNow} className="block">
+            <Link prefetch={false} key={v.id} href={buildWatchPath(v.id, v.title)} onClick={scrollTopNow} className="block">
                     <VideoCard video={v} />
                   </Link>
                 ))}
@@ -895,7 +896,7 @@ export default function HomeClient({
 </div>
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
                     {videos.slice(15).map((v, idx) => (
-            <Link prefetch={false} key={v.id} href={`/watch/${v.id}`} onClick={scrollTopNow} className="block">
+            <Link prefetch={false} key={v.id} href={buildWatchPath(v.id, v.title)} onClick={scrollTopNow} className="block">
                         <VideoCard video={v} />
                       </Link>
                     ))}
@@ -917,7 +918,7 @@ export default function HomeClient({
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
               {recentHistory.map((v, idx) => (
-            <Link prefetch={false} key={`hist-${v.id}`} href={`/watch/${v.id}`} onClick={scrollTopNow} className="block">
+            <Link prefetch={false} key={`hist-${v.id}`} href={buildWatchPath(v.id, v.title)} onClick={scrollTopNow} className="block">
                   <VideoCard video={v} />
                 </Link>
               ))}

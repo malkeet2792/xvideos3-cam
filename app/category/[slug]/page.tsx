@@ -1,3 +1,4 @@
+import { buildWatchPath } from "../../../lib/watchUrl";
 import { buildCategorySeoPackage } from '../../lib/categorySeo';
 import ExoNativeAd from '../../components/ExoNativeAd';
 import AdaptiveNarrowSearch from '../../components/AdaptiveNarrowSearch';
@@ -162,7 +163,7 @@ export default async function CategoryPage({
             <Link
               prefetch={false}
               key={video.id}
-              href={`/watch/${video.id}`}
+              href={buildWatchPath(video.id, video.title)}
               data-video-title={video.title || ''}
               data-video-keywords={video.keywords || ''}
               className="block"

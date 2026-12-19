@@ -1,4 +1,5 @@
 'use client';
+import { buildWatchPath } from "../../lib/watchUrl";
 import ExoNativeAd from '../components/ExoNativeAd';
 
 import { useEffect, useState, useCallback } from 'react';
@@ -138,7 +139,7 @@ export default function HistoryPage() {
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
                 {videos.map((v) => (
-                  <Link prefetch={false} key={v.id} href={`/watch/${v.id}`} className="block">
+                  <Link prefetch={false} key={v.id} href={buildWatchPath(v.id, v.title)} className="block">
                     <VideoCard video={v} />
                   </Link>
                 ))}

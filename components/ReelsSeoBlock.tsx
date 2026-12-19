@@ -1,3 +1,4 @@
+import { buildWatchPath } from "../lib/watchUrl";
 import Link from 'next/link';
 import crawlIndex from '../data/crawl-index.json';
 
@@ -35,7 +36,7 @@ export default function ReelsSeoBlock() {
           {clips.map((v) => (
             <Link prefetch={false}
               key={v.id}
-              href={`/watch/${encodeURIComponent(v.id)}`}
+              href={buildWatchPath(v.id, (v as { title?: string }).title)}
               className="overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/70 hover:border-amber-500"
             >
               {v.i ? (

@@ -1,3 +1,4 @@
+import { buildWatchPath } from "../../lib/watchUrl";
 import ExoNativeAd from '../components/ExoNativeAd';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -133,7 +134,7 @@ export default async function ViralDesiMmsPage({
           <ExoNativeAd position="infeed" />
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-7">
             {videos.map((video) => (
-              <Link prefetch={false} key={video.id} href={`/watch/${video.id}`} className="block">
+              <Link prefetch={false} key={video.id} href={buildWatchPath(video.id, video.title)} className="block">
                 <VideoCard video={video as never} />
               </Link>
             ))}

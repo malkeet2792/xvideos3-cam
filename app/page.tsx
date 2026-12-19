@@ -12,6 +12,18 @@ import { NARROW_SEARCH_TERMS } from './lib/seoData';
 
 export const revalidate = 180;
 
+function buildWatchPath(id: string, title?: string): string {
+  const slug = (title || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 60)
+    .replace(/-$/g, '');
+  return slug ? `/watch/${slug}-${id}` : `/watch/${id}`;
+}
+
 export async function generateMetadata({
   searchParams,
 }: {
@@ -26,10 +38,10 @@ export async function generateMetadata({
     title: activeQuery
       ? `Search "${activeQuery}"`
       : page > 1
-        ? `Indian & Desi HD Videos (Page ${page})`
-        : 'IndianSexVideo.tv — Indian & Desi HD Sex Videos & Viral Desi MMS',
+        ? `Indian Sex Videos & Desi HD Videos (Page ${page})`
+        : 'Indian Sex Video — Free HD Desi Sex Videos & Viral Desi MMS | IndianSexVideo.tv',
     description:
-      'Watch curated HD Indian and Desi sex videos, Indian amateur, Desi MMS, Telugu, and couple scenes streaming free on IndianSexVideo.tv.',
+      'Watch free HD Indian sex videos, Desi MMS, amateur couples, web series, and regional South Asian videos streaming fast on IndianSexVideo.tv.',
     alternates: {
       canonical: '/',
     },
@@ -37,9 +49,9 @@ export async function generateMetadata({
       ? { index: false, follow: true }
       : { index: true, follow: true },
     openGraph: {
-      title: 'IndianSexVideo.tv — Indian & Desi HD Sex Videos & Viral Desi MMS',
+      title: 'Indian Sex Video — Free HD Desi Sex Videos & Viral Desi MMS | IndianSexVideo.tv',
       description:
-        'Watch curated HD Indian and Desi sex videos, Indian amateur, Desi MMS, Telugu, and couple scenes streaming free on IndianSexVideo.tv.',
+        'Watch free HD Indian sex videos, Desi MMS, amateur couples, web series, and regional South Asian videos streaming fast on IndianSexVideo.tv.',
       siteName: 'IndianSexVideo.tv',
       type: 'website',
       url: 'https://indiansexvideo.tv/',
@@ -66,15 +78,35 @@ export default async function HomePage({
 
       <main className="max-w-7xl mx-auto px-4 py-4">
         <p className="text-xs sm:text-sm text-gray-400">
-          Stream HD Indian and Desi adult videos on IndianSexVideo.tv, an 18+ adult video streaming platform.
+          Watch free HD Indian sex videos and Desi amateur clips on IndianSexVideo.tv. Explore{' '}
+          <Link prefetch={false} href="/viral-desi-mms" className="text-[#FF9900] hover:underline">
+            Viral Desi MMS
+          </Link>
+          ,{' '}
+          <Link prefetch={false} href="/web-series" className="text-[#FF9900] hover:underline">
+            Web Series
+          </Link>
+          ,{' '}
+          <Link prefetch={false} href="/trending" className="text-[#FF9900] hover:underline">
+            Trending
+          </Link>
+          ,{' '}
+          <Link prefetch={false} href="/pornstars" className="text-[#FF9900] hover:underline">
+            Models
+          </Link>
+          , and{' '}
+          <Link prefetch={false} href="/categories" className="text-[#FF9900] hover:underline">
+            All Categories
+          </Link>
+          .
         </p>
 
-        <section aria-label="Today's Selection" className="mt-5">
+        <section aria-label="Indian Sex Videos" className="mt-5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h1 className="text-lg sm:text-2xl font-black text-[#FF9900]">
               {activeQuery
                 ? `Search Results: "${activeQuery}"`
-                : "Today's Indian & Desi Selection"}
+                : 'Indian Sex Videos & Desi HD Selection'}
             </h1>
             {activeQuery && (
               <Link prefetch={false} href="/" className="text-xs text-gray-400 hover:text-white underline">
@@ -88,7 +120,7 @@ export default async function HomePage({
               <Link
                 prefetch={false}
                 key={video.id}
-                href={`/watch/${video.id}`}
+                href={buildWatchPath(video.id, video.title)}
                 data-video-title={video.title || ''}
                 data-video-keywords={video.keywords || ''}
                 className="block"

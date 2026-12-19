@@ -1,3 +1,4 @@
+import { buildWatchPath } from "../../../lib/watchUrl";
 "use client";
 import { isBlockedVideoId } from "../../../lib/blockedVideos";
 import { fastApiFetch } from "../../lib/fastFetch";
@@ -599,7 +600,7 @@ export default function WatchClient({
             <>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
                 {related.slice(0, 15).map((v) => (
-                  <Link prefetch={false} key={v.id} href={`/watch/${v.id}`} onClick={scrollTopNow} className="block">
+                  <Link prefetch={false} key={v.id} href={buildWatchPath(v.id, v.title)} onClick={scrollTopNow} className="block">
                     <VideoCard video={v} />
                   </Link>
                 ))}
@@ -611,7 +612,7 @@ export default function WatchClient({
 </div>
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
                     {related.slice(15).map((v) => (
-                      <Link prefetch={false} key={v.id} href={`/watch/${v.id}`} onClick={scrollTopNow} className="block">
+                      <Link prefetch={false} key={v.id} href={buildWatchPath(v.id, v.title)} onClick={scrollTopNow} className="block">
                         <VideoCard video={v} />
                       </Link>
                     ))}
