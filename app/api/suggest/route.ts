@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { ALL_SITE_CATEGORIES, ALL_PORNSTARS } from '../../lib/seoData';
 
 export interface SearchHint {
   label: string;
@@ -20,20 +21,9 @@ const TARGET_DESI_KEYWORDS = [
   'Indian Maid', 'Desi Suhag Raat', 'Desi First Night', 'Desi Leaked Scandal',
 ];
 
-const CATEGORIES = [
-  'Indian', 'Indian Amateur', 'Desi Amateur', 'Indian Hardcore', 'Indian Homemade',
-  'Indian Teen', '18+', 'Indian Couple', 'Desi Homemade', 'Telugu', 'Young Indian',
-  'Indian Pornstar', 'Indian Girlfriend', 'Indian Blowjob', 'Desi Girlfriend',
-  'Indian Babe', 'Bollywood', 'Indian MILF', 'Indian In Public', 'Indian Mom',
-  'Desi Wife', 'Anal', 'Big Tits', 'Big Ass', 'POV', 'Creampie', 'Hardcore',
-  'Threesome', 'Amateur', 'Homemade', 'Lesbian', 'Solo', 'Webcam', 'Public',
-];
+const CATEGORIES = ALL_SITE_CATEGORIES;
 
-const PORNSTARS = [
-  'Sunny Leone', 'Mia Khalifa', 'Priya Rai', 'Anjali Kara', 'Sahara Knite',
-  'Nadia Ali', 'Riya Sen', 'Zara Dar', 'Alina Rai', 'Angela White',
-  'Dani Daniels', 'Lana Rhoades', 'Abella Danger', 'Valentina Nappi',
-];
+const PORNSTARS = ALL_PORNSTARS;
 
 async function fetchLiveSuggestions(q: string): Promise<string[]> {
   try {

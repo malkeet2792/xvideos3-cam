@@ -4,13 +4,39 @@ import { Suspense, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import IntelligentSearchBar from './IntelligentSearchBar';
-import { ALL_SITE_CATEGORIES, toCategorySlug } from '../lib/seoData';
+import {
+  ALL_PORNSTARS,
+  ALL_SITE_CATEGORIES,
+  HOMEPAGE_CATEGORIES,
+  toCategorySlug,
+  toPornstarSlug,
+} from '../lib/seoData';
 
 function getCategoryHref(name: string): string {
   const lower = name.trim().toLowerCase();
   if (lower === 'web series') return '/web-series';
   if (lower === 'viral desi mms') return '/viral-desi-mms';
   return `/category/${toCategorySlug(name)}`;
+}
+
+function getPornstarHref(name: string): string {
+  return `/pornstar/${toPornstarSlug(name)}`;
+}
+
+function groupAlphabetically(items: string[]): [string, string[]][] {
+  const map = new Map<string, string[]>();
+  const sorted = [...items].sort((a, b) => a.localeCompare(b));
+  for (const item of sorted) {
+    const first = (item.trim().charAt(0) || '#').toUpperCase();
+    const key = /^[A-Z]$/.test(first) ? first : '#';
+    if (!map.has(key)) map.set(key, []);
+    map.get(key)!.push(item);
+  }
+  return Array.from(map.entries()).sort(([a], [b]) => {
+    if (a === '#') return 1;
+    if (b === '#') return -1;
+    return a.localeCompare(b);
+  });
 }
 
 export default function SiteHeader({
@@ -20,13 +46,34 @@ export default function SiteHeader({
 }) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [catFilter, setCatFilter] = useState('');
+  const [activeTab, setActiveTab] = useState<'categories' | 'pornstars' | null>('categories');
+  const [filterText, setFilterText] = useState('');
 
-  const filteredCategories = useMemo(() => {
-    const q = catFilter.trim().toLowerCase();
-    if (!q) return ALL_SITE_CATEGORIES;
-    return ALL_SITE_CATEGORIES.filter((c) => c.toLowerCase().includes(q));
-  }, [catFilter]);
+  const { mostSearched, groupedCategories } = useMemo(() => {
+    const q = filterText.trim().toLowerCase();
+    const topSet = new Set(HOMEPAGE_CATEGORIES.map((c) => c.toLowerCase()));
+    const top = HOMEPAGE_CATEGORIES.filter((c) => !q || c.toLowerCase().includes(q));
+    const rest = ALL_SITE_CATEGORIES.filter(
+      (c) => !topSet.has(c.toLowerCase()) && (!q || c.toLowerCase().includes(q))
+    );
+    return {
+      mostSearched: [...top],
+      groupedCategories: groupAlphabetically(rest),
+    };
+  }, [filterText]);
+
+  const groupedPornstars = useMemo(() => {
+    const q = filterText.trim().toLowerCase();
+    const list = q
+      ? ALL_PORNSTARS.filter((p) => p.toLowerCase().includes(q))
+      : ALL_PORNSTARS;
+    return groupAlphabetically(list);
+  }, [filterText]);
+
+  const toggleTab = (tab: 'categories' | 'pornstars') => {
+    setFilterText('');
+    setActiveTab((prev) => (prev === tab ? null : tab));
+  };
 
   if (pathname?.startsWith('/reels')) return null;
 
@@ -107,57 +154,107 @@ export default function SiteHeader({
               </button>
             </div>
 
-            <Link
-              prefetch={false}
-              href="/categories"
-              onClick={() => setSidebarOpen(false)}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#FF9900] hover:bg-[#ffaa33] text-black font-black text-sm transition flex items-center justify-between shrink-0"
+            <button
+              type="button"
+              onClick={() => toggleTab('categories')}
+              className={`w-full py-2.5 px-4 rounded-xl font-black text-sm transition flex items-center justify-between shrink-0 cursor-pointer border ${
+                activeTab === 'categories'
+                  ? 'bg-[#FF9900] text-black border-[#FF9900]'
+                  : 'bg-[#1a1a1a] hover:bg-[#252525] text-white border-gray-800'
+              }`}
             >
-              <span>All Categories ({ALL_SITE_CATEGORIES.length})</span>
-              <span>→</span>
-            </Link>
+              <span>All Categories</span>
+              <span className="text-xs">{activeTab === 'categories' ? '▲' : '▼'}</span>
+            </button>
 
-            <Link
-              prefetch={false}
-              href="/pornstars"
-              onClick={() => setSidebarOpen(false)}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#1a1a1a] hover:bg-[#FF9900] text-white hover:text-black border border-gray-800 hover:border-[#FF9900] font-black text-sm transition flex items-center justify-between shrink-0"
+            <button
+              type="button"
+              onClick={() => toggleTab('pornstars')}
+              className={`w-full py-2.5 px-4 rounded-xl font-black text-sm transition flex items-center justify-between shrink-0 cursor-pointer border ${
+                activeTab === 'pornstars'
+                  ? 'bg-[#FF9900] text-black border-[#FF9900]'
+                  : 'bg-[#1a1a1a] hover:bg-[#252525] text-white border-gray-800'
+              }`}
             >
               <span>Pornstars</span>
-              <span>→</span>
-            </Link>
+              <span className="text-xs">{activeTab === 'pornstars' ? '▲' : '▼'}</span>
+            </button>
 
-            <div className="pt-2 border-t border-gray-800 flex flex-col min-h-0 flex-1">
-              <div className="flex items-center justify-between mb-2 shrink-0">
-                <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
-                  Browse All Categories
-                </span>
-                <span className="text-[11px] text-gray-500">{filteredCategories.length}</span>
+            {activeTab && (
+              <div className="pt-2 border-t border-gray-800 flex flex-col min-h-0 flex-1">
+                <input
+                  type="search"
+                  value={filterText}
+                  onChange={(e) => setFilterText(e.target.value)}
+                  placeholder={
+                    activeTab === 'categories' ? 'Filter categories...' : 'Filter pornstars...'
+                  }
+                  className="w-full mb-2 px-3 py-1.5 rounded-lg bg-[#181818] border border-gray-800 focus:border-[#FF9900] text-xs text-white placeholder-gray-500 outline-none shrink-0"
+                />
+
+                <div className="overflow-y-auto pr-1 flex flex-col gap-3 flex-1">
+                  {activeTab === 'categories' ? (
+                    <>
+                      {mostSearched.length > 0 && (
+                        <div className="flex flex-col gap-0.5">
+                          <div className="sticky top-0 bg-[#111] px-2 py-1 text-[11px] font-black uppercase tracking-wider text-[#FF9900] border-b border-gray-800/80">
+                            Most Searched
+                          </div>
+                          {mostSearched.map((item) => (
+                            <Link
+                              key={item}
+                              prefetch={false}
+                              href={getCategoryHref(item)}
+                              onClick={() => setSidebarOpen(false)}
+                              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-200 hover:text-black hover:bg-[#FF9900] transition"
+                            >
+                              {item}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                      {groupedCategories.map(([letter, items]) => (
+                        <div key={letter} className="flex flex-col gap-0.5">
+                          <div className="sticky top-0 bg-[#111] px-2 py-1 text-[11px] font-black uppercase tracking-wider text-[#FF9900] border-b border-gray-800/80">
+                            {letter}
+                          </div>
+                          {items.map((item) => (
+                            <Link
+                              key={item}
+                              prefetch={false}
+                              href={getCategoryHref(item)}
+                              onClick={() => setSidebarOpen(false)}
+                              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-300 hover:text-black hover:bg-[#FF9900] transition"
+                            >
+                              {item}
+                            </Link>
+                          ))}
+                        </div>
+                      ))}
+                    </>
+                  ) : (
+                    groupedPornstars.map(([letter, items]) => (
+                      <div key={letter} className="flex flex-col gap-0.5">
+                        <div className="sticky top-0 bg-[#111] px-2 py-1 text-[11px] font-black uppercase tracking-wider text-[#FF9900] border-b border-gray-800/80">
+                          {letter}
+                        </div>
+                        {items.map((item) => (
+                          <Link
+                            key={item}
+                            prefetch={false}
+                            href={getPornstarHref(item)}
+                            onClick={() => setSidebarOpen(false)}
+                            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-300 hover:text-black hover:bg-[#FF9900] transition"
+                          >
+                            {item}
+                          </Link>
+                        ))}
+                      </div>
+                    ))
+                  )}
+                </div>
               </div>
-
-              <input
-                type="search"
-                value={catFilter}
-                onChange={(e) => setCatFilter(e.target.value)}
-                placeholder="Filter categories..."
-                className="w-full mb-2 px-3 py-1.5 rounded-lg bg-[#181818] border border-gray-800 focus:border-[#FF9900] text-xs text-white placeholder-gray-500 outline-none shrink-0"
-              />
-
-              <div className="overflow-y-auto pr-1 flex flex-col gap-1 flex-1">
-                {filteredCategories.map((cat) => (
-                  <Link
-                    key={cat}
-                    prefetch={false}
-                    href={getCategoryHref(cat)}
-                    onClick={() => setSidebarOpen(false)}
-                    className="px-3 py-2 rounded-lg text-xs font-semibold text-gray-300 hover:text-black hover:bg-[#FF9900] transition flex items-center justify-between"
-                  >
-                    <span>{cat}</span>
-                    <span className="text-[10px] opacity-60">›</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
+            )}
           </aside>
         </div>
       )}
