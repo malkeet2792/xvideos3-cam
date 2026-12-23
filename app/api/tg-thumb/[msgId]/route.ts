@@ -11,23 +11,46 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const CACHE_DIR = path.join(process.cwd(), "data", "tg-thumbs");
-const inFlight = new Map<number, Promise<Buffer | null>>();
-let activeDownloads = 0;
-const waitQueue: Array<() => void> = [];
 
-// Limit to 1 concurrent FFmpeg job so the 1 GB VM doesn't stall or timeout
-function acquireSlot(): Promise<void> {
-  if (activeDownloads < 1) {
-    activeDownloads++;
-    return Promise.resolve();
-  }
-  return new Promise((resolve) => waitQueue.push(resolve));
+// Background 1-at-a-time queue for 3-panel collage generation (never blocks HTTP)
+const bgQueue: number[] = [];
+const queuedIds = new Set<number>();
+let bgRunning = false;
+
+function enqueueCollage(numericId: number) {
+  if (queuedIds.has(numericId)) return;
+  queuedIds.add(numericId);
+  bgQueue.push(numericId);
+  void processBgQueue();
 }
 
-function releaseSlot() {
-  const next = waitQueue.shift();
-  if (next) next();
-  else activeDownloads = Math.max(0, activeDownloads - 1);
+async function processBgQueue() {
+  if (bgRunning) return;
+  bgRunning = true;
+  while (bgQueue.length > 0) {
+    const id = bgQueue.shift()!;
+    try {
+      const collagePath = path.join(CACHE_DIR, `${id}-3p.jpg`);
+      try {
+        const existing = await fs.stat(collagePath);
+        if (existing.size > 2000) continue;
+      } catch {}
+
+      const client = await getTelegramClient();
+      const channelId = getTelegramChannelPeer();
+      const messages = await client.getMessages(channelId, { ids: [id] });
+      const message = messages?.[0];
+      if (!message || !message.media) continue;
+
+      const durationSec = getDurationFromMessage(message);
+      await generate3PanelCollage(id, durationSec);
+    } catch (err: any) {
+      console.error(`[tg-thumb bg] failed for ${id}:`, err?.message || err);
+    } finally {
+      queuedIds.delete(id);
+    }
+  }
+  bgRunning = false;
 }
 
 function getDurationFromMessage(message: any): number {
@@ -55,7 +78,7 @@ async function grabFrame(streamUrl: string, timestamp: number, outFile: string):
         "-q:v", "4",
         outFile,
       ],
-      { timeout: 35000 }
+      { timeout: 20000 }
     );
     const stat = await fs.stat(outFile);
     return stat.size;
@@ -70,7 +93,6 @@ async function generate3PanelCollage(numericId: number, durationSec: number): Pr
   const outPath = path.join(CACHE_DIR, `${numericId}-3p.jpg`);
 
   const safeDur = durationSec > 6 ? durationSec : 60;
-  // Sample 6 points across the video to avoid intros/outros and dark fades
   const fractions = [0.1, 0.25, 0.4, 0.55, 0.7, 0.85];
   const timestamps = Array.from(
     new Set(fractions.map((f) => Math.max(1, Math.min(safeDur - 1, Math.floor(safeDur * f)))))
@@ -85,7 +107,6 @@ async function generate3PanelCollage(numericId: number, durationSec: number): Pr
       const t = timestamps[i];
       const f = path.join(CACHE_DIR, `.tmp-${numericId}-${i}.jpg`);
       const size = await grabFrame(streamUrl, t, f);
-      // Skip empty or near-black solid frames (< 2.5 KB is usually blank/dark)
       if (size > 2500) {
         candidates.push({ time: t, file: f, size });
       } else {
@@ -93,17 +114,14 @@ async function generate3PanelCollage(numericId: number, durationSec: number): Pr
       }
     }
 
-    if (candidates.length === 0) {
-      return null;
-    }
+    if (candidates.length === 0) return null;
 
-    // Automatically pick the 3 most detailed frames (largest JPEG size), then sort by time
+    // Pick 3 most detailed frames (largest JPEG size), sorted chronologically
     const best3 = candidates
       .sort((a, b) => b.size - a.size)
       .slice(0, 3)
       .sort((a, b) => a.time - b.time);
 
-    // If only 1 or 2 usable frames were grabbed, repeat to fill 3 panels cleanly
     while (best3.length < 3) {
       best3.push(best3[best3.length - 1]);
     }
@@ -131,69 +149,34 @@ async function generate3PanelCollage(numericId: number, durationSec: number): Pr
     console.error(`[tg-thumb] collage failed for ${numericId}:`, err?.stderr || err?.message || err);
     return null;
   } finally {
-    await Promise.all(
-      candidates.map((c) => fs.unlink(c.file).catch(() => {}))
-    );
+    await Promise.all(candidates.map((c) => fs.unlink(c.file).catch(() => {})));
   }
 }
 
-async function getCachedThumb(numericId: number): Promise<Buffer | null> {
-  const collagePath = path.join(CACHE_DIR, `${numericId}-3p.jpg`);
+async function getInstantTelegramThumb(numericId: number): Promise<Buffer | null> {
   const legacyPath = path.join(CACHE_DIR, `${numericId}.jpg`);
-
   try {
-    const existingCollage = await fs.readFile(collagePath);
-    if (existingCollage.length > 2000) return existingCollage;
+    const existing = await fs.readFile(legacyPath);
+    if (existing.length > 500) return existing;
   } catch {}
 
-  const existingPromise = inFlight.get(numericId);
-  if (existingPromise) return existingPromise;
+  const client = await getTelegramClient();
+  const channelId = getTelegramChannelPeer();
+  const messages = await client.getMessages(channelId, { ids: [numericId] });
+  const message = messages?.[0];
+  if (!message || !message.media) return null;
 
-  const task = (async () => {
-    await acquireSlot();
-    try {
-      try {
-        const recheck = await fs.readFile(collagePath);
-        if (recheck.length > 2000) return recheck;
-      } catch {}
+  let thumbBuffer = await client.downloadMedia(message.media, { thumb: 1 });
+  if (!thumbBuffer || (Buffer.isBuffer(thumbBuffer) && thumbBuffer.length === 0)) {
+    thumbBuffer = await client.downloadMedia(message.media, { thumb: 0 });
+  }
 
-      const client = await getTelegramClient();
-      const channelId = getTelegramChannelPeer();
-      const messages = await client.getMessages(channelId, { ids: [numericId] });
-      const message = messages?.[0];
-      if (!message || !message.media) return null;
-
-      // 1. Generate and cache best 3-panel collage via sequential FFmpeg grabs
-      const durationSec = getDurationFromMessage(message);
-      const collageBuf = await generate3PanelCollage(numericId, durationSec);
-      if (collageBuf) return collageBuf;
-
-      // 2. Fallback to existing Telegram thumbnail if FFmpeg fails completely
-      try {
-        const existingLegacy = await fs.readFile(legacyPath);
-        if (existingLegacy.length > 0) return existingLegacy;
-      } catch {}
-
-      let thumbBuffer = await client.downloadMedia(message.media, { thumb: 1 });
-      if (!thumbBuffer || (Buffer.isBuffer(thumbBuffer) && thumbBuffer.length === 0)) {
-        thumbBuffer = await client.downloadMedia(message.media, { thumb: 0 });
-      }
-
-      if (Buffer.isBuffer(thumbBuffer) && thumbBuffer.length > 0) {
-        await fs.mkdir(CACHE_DIR, { recursive: true });
-        await fs.writeFile(legacyPath, thumbBuffer).catch(() => {});
-        return thumbBuffer;
-      }
-      return null;
-    } finally {
-      releaseSlot();
-    }
-  })().finally(() => {
-    inFlight.delete(numericId);
-  });
-
-  inFlight.set(numericId, task);
-  return task;
+  if (Buffer.isBuffer(thumbBuffer) && thumbBuffer.length > 0) {
+    await fs.mkdir(CACHE_DIR, { recursive: true });
+    await fs.writeFile(legacyPath, thumbBuffer).catch(() => {});
+    return thumbBuffer;
+  }
+  return null;
 }
 
 export async function GET(
@@ -207,13 +190,33 @@ export async function GET(
       return new Response("Invalid message ID", { status: 400 });
     }
 
-    const thumbBuffer = await getCachedThumb(numericId);
-    if (thumbBuffer && thumbBuffer.length > 0) {
-      return new Response(new Uint8Array(thumbBuffer), {
+    // 1. Serve permanent 3-panel collage immediately if cached
+    const collagePath = path.join(CACHE_DIR, `${numericId}-3p.jpg`);
+    try {
+      const collage = await fs.readFile(collagePath);
+      if (collage.length > 2000) {
+        return new Response(new Uint8Array(collage), {
+          status: 200,
+          headers: {
+            "Content-Type": "image/jpeg",
+            "Cache-Control": "public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400",
+          },
+        });
+      }
+    } catch {}
+
+    // 2. Otherwise queue 3-panel collage build in the background (non-blocking)
+    enqueueCollage(numericId);
+
+    // 3. Return Telegram's built-in thumbnail immediately so the page never hangs/shows black
+    const instantThumb = await getInstantTelegramThumb(numericId);
+    if (instantThumb && instantThumb.length > 0) {
+      return new Response(new Uint8Array(instantThumb), {
         status: 200,
         headers: {
           "Content-Type": "image/jpeg",
-          "Cache-Control": "public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400",
+          // Short cache so browsers pick up the 3-panel collage once background job finishes
+          "Cache-Control": "public, max-age=60, s-maxage=60",
         },
       });
     }
