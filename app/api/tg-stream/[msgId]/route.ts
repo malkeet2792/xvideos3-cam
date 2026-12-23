@@ -52,10 +52,14 @@ export async function GET(
     }
 
     const chunkLength = end - start + 1;
+    const align = 4096;
+    const alignedStart = Math.floor(start / align) * align;
+    let skipBytes = start - alignedStart;
+
     const iterator = client.iterDownload({
       file: message.media,
-      offset: bigInt(start),
-      limit: chunkLength,
+      offset: bigInt(alignedStart),
+      limit: chunkLength + skipBytes,
       requestSize: 512 * 1024,
     });
 
