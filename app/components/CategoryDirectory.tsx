@@ -26,11 +26,11 @@ export default function CategoryDirectory({
               prefetch={false}
               key={cat.slug}
               href={`/category/${cat.slug}`}
-              className="group relative aspect-video w-full rounded-xl overflow-hidden bg-[#141414] border border-gray-800 hover:border-[#FF9900] transition block"
+              className="group relative aspect-video w-full rounded-xl overflow-hidden bg-[#12121c] border border-gray-800 hover:border-[#8B5CF6] transition block"
             >
               {cat.thumb && <SmartThumbnail src={cat.thumb} alt={`${cat.name} Videos - IndianSexVideo.tv`} className="scale-[1.12]" />}
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex items-end p-2.5 pointer-events-none">
-                <span className="text-white group-hover:text-[#FF9900] font-black text-xs sm:text-sm leading-tight truncate">
+                <span className="text-white group-hover:text-[#8B5CF6] font-black text-xs sm:text-sm leading-tight truncate">
                   {cat.name}
                 </span>
               </div>
@@ -44,7 +44,7 @@ export default function CategoryDirectory({
           <button
             type="button"
             onClick={() => setShowAll((prev) => !prev)}
-            className="px-6 py-2.5 rounded-full bg-[#1a1a1a] hover:bg-[#FF9900] text-[#FF9900] hover:text-black border border-[#FF9900]/60 font-black text-xs sm:text-sm transition cursor-pointer"
+            className="px-6 py-2.5 rounded-full bg-[#1a1a1a] hover:bg-[#8B5CF6] text-[#8B5CF6] hover:text-black border border-[#8B5CF6]/60 font-black text-xs sm:text-sm transition cursor-pointer"
           >
             {showAll ? 'Hide Extra Categories ▲' : 'View All Categories ▼'}
           </button>
@@ -55,7 +55,7 @@ export default function CategoryDirectory({
         <div className="mt-5 space-y-8 bg-[#0e0e0e] border border-gray-800/80 rounded-2xl p-4 sm:p-6">
           {groupedSections.map((group) => (
             <div key={group.title}>
-              <h3 className="text-base sm:text-xl font-black text-[#FF9900] mb-3">
+              <h3 className="text-base sm:text-xl font-black text-[#8B5CF6] mb-3">
                 {group.title}
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
@@ -64,11 +64,11 @@ export default function CategoryDirectory({
                     prefetch={false}
                     key={cat.slug}
                     href={`/category/${cat.slug}`}
-                    className="group relative aspect-video w-full rounded-xl overflow-hidden bg-[#141414] border border-gray-800 hover:border-[#FF9900] transition block"
+                    className="group relative aspect-video w-full rounded-xl overflow-hidden bg-[#12121c] border border-gray-800 hover:border-[#8B5CF6] transition block"
                   >
                     {cat.thumb && <SmartThumbnail src={cat.thumb} alt={`${cat.name} Videos - IndianSexVideo.tv`} className="scale-[1.12]" />}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex items-end p-2.5 pointer-events-none">
-                      <span className="text-white group-hover:text-[#FF9900] font-black text-xs sm:text-sm leading-tight truncate">
+                      <span className="text-white group-hover:text-[#8B5CF6] font-black text-xs sm:text-sm leading-tight truncate">
                         {cat.name}
                       </span>
                     </div>

@@ -15,14 +15,14 @@ export default function AppleIcon() {
           justifyContent: 'center',
           backgroundColor: '#0a0a0a',
           borderRadius: '36px',
-          border: '8px solid #FF9900',
+          border: '8px solid #8B5CF6',
           fontFamily: 'Arial, sans-serif',
           fontWeight: 900,
           fontSize: '64px',
           letterSpacing: '-2px',
         }}
       >
-        <span style={{ color: '#FF9900' }}>IS</span>
+        <span style={{ color: '#8B5CF6' }}>IS</span>
         <span style={{ color: '#ffffff' }}>V</span>
       </div>
     ),

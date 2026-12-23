@@ -44,30 +44,30 @@ export default function CategoriesClient({
   }, [filter]);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#ddd]">
-      <header className="bg-[#111] px-4 py-3 border-b border-gray-800 sticky top-0 z-50">
+    <div className="min-h-screen bg-[#050507] text-[#ddd]">
+      <header className="bg-[#0e0e16]/85 backdrop-blur-md px-4 py-3 border-b border-gray-800 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <Link prefetch={false} href="/" className="text-2xl sm:text-3xl font-black tracking-tighter shrink-0">
-            <span className="text-[#FF9900]">INDIANSEXVIDEO</span><span className="text-white">.TV</span></Link>
+            <span className="text-[#8B5CF6]">INDIANSEXVIDEO</span><span className="text-white">.TV</span></Link>
 
           <input
             type="text"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
             placeholder={`Filter ${ALL_CATEGORIES.length} categories...`}
-            className="flex-1 max-w-md bg-[#222] border border-[#FF9900] rounded-full px-4 py-2 text-sm text-white placeholder-gray-400 outline-none"
+            className="flex-1 max-w-md bg-white/10 border border-[#8B5CF6] rounded-full px-4 py-2 text-sm text-white placeholder-gray-400 outline-none"
           />
 
           <div className="flex items-center gap-2 shrink-0">
             <Link prefetch={false}
               href="/reels"
-              className="bg-[#FF9900] text-black font-black text-xs px-3.5 py-2 rounded-full"
+              className="bg-[#8B5CF6] text-white font-black text-xs px-3.5 py-2 rounded-full"
             >
               ▶ REELS
             </Link>
             <Link prefetch={false}
               href="/"
-              className="text-xs sm:text-sm font-bold bg-[#222] hover:bg-[#FF9900] hover:text-black px-3.5 py-2 rounded-full transition"
+              className="text-xs sm:text-sm font-bold bg-white/10 hover:bg-[#8B5CF6] hover:text-white px-3.5 py-2 rounded-full transition"
             >
               ← Home
             </Link>
@@ -77,10 +77,10 @@ export default function CategoriesClient({
 
       <main className="max-w-7xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
-          <h1 className="text-2xl md:text-3xl font-black text-[#FF9900]">
+          <h1 className="text-2xl md:text-3xl font-black text-[#8B5CF6]">
             All Categories ({filteredCategories.length})
           </h1>
-          <Link prefetch={false} href="/pornstars" className="text-sm font-bold text-[#FF9900] hover:underline">
+          <Link prefetch={false} href="/pornstars" className="text-sm font-bold text-[#8B5CF6] hover:underline">
             Browse All Pornstars →
           </Link>
         </div>
@@ -94,7 +94,7 @@ export default function CategoriesClient({
               <Link prefetch={false}
                 key={cat}
                 href={`/category/${slug}`}
-                className="group relative aspect-video bg-[#181818] rounded-2xl overflow-hidden border border-gray-800 hover:border-[#FF9900] transition shadow-lg flex items-end"
+                className="group relative aspect-video bg-[#161622] rounded-2xl overflow-hidden border border-gray-800 hover:border-[#8B5CF6] transition shadow-lg flex items-end"
               >
                 {imgSrc ? (
                   <img
@@ -111,10 +111,10 @@ export default function CategoriesClient({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-transparent" />
 
                 <div className="relative z-10 p-3 w-full">
-                  <span className="inline-block bg-[#FF9900] text-black text-[9px] font-black px-1.5 py-0.5 rounded mb-1">
+                  <span className="inline-block bg-[#8B5CF6] text-white text-[9px] font-black px-1.5 py-0.5 rounded mb-1">
                     HD
                   </span>
-                  <h2 className="text-white group-hover:text-[#FF9900] font-black text-sm leading-tight line-clamp-1 transition">
+                  <h2 className="text-white group-hover:text-[#8B5CF6] font-black text-sm leading-tight line-clamp-1 transition">
                     {cat}
                   </h2>
                 </div>

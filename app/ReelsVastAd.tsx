@@ -110,7 +110,7 @@ export default function ReelsVastAd() {
   return (
     <div className="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] bg-black/90 border border-gray-700 rounded-xl shadow-2xl p-2">
       <div className="flex items-center justify-between gap-3 mb-1 px-1">
-        <span className="text-[10px] font-black uppercase tracking-wider text-[#FF9900]">
+        <span className="text-[10px] font-black uppercase tracking-wider text-[#8B5CF6]">
           Ad
         </span>
         <button

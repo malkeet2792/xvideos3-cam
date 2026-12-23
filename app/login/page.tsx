@@ -48,13 +48,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#ddd] flex flex-col">
+    <div className="min-h-screen bg-[#050507] text-[#ddd] flex flex-col">
       <ExoNativeAd position="top" />
 
       <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md bg-[#141414] border border-gray-800 rounded-2xl p-8 shadow-2xl">
+        <div className="w-full max-w-md bg-[#12121c] border border-gray-800 rounded-2xl p-8 shadow-2xl">
           <h1 className="text-2xl font-black text-white text-center mb-2">
-            Sign In to <span className="text-[#FF9900]">IndianSexVideo.tv</span>
+            Sign In to <span className="text-[#8B5CF6]">IndianSexVideo.tv</span>
           </h1>
           <p className="text-sm text-gray-400 text-center mb-6">
             Access your private watch history across devices.
@@ -89,7 +89,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full bg-[#222] border border-gray-700 focus:border-[#FF9900] rounded-xl px-4 py-3 text-white outline-none"
+                className="w-full bg-white/10 border border-gray-700 focus:border-[#8B5CF6] rounded-xl px-4 py-3 text-white outline-none"
               />
             </div>
 
@@ -102,14 +102,14 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-[#222] border border-gray-700 focus:border-[#FF9900] rounded-xl px-4 py-3 text-white outline-none"
+                className="w-full bg-white/10 border border-gray-700 focus:border-[#8B5CF6] rounded-xl px-4 py-3 text-white outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-[#FF9900] hover:bg-[#ffaa33] text-black font-black rounded-xl transition disabled:opacity-60 cursor-pointer"
+              className="w-full py-3.5 bg-[#8B5CF6] hover:bg-[#ffaa33] text-black font-black rounded-xl transition disabled:opacity-60 cursor-pointer"
             >
               {loading ? 'Signing In...' : 'SIGN IN'}
             </button>
@@ -117,7 +117,7 @@ export default function LoginPage() {
 
           <p className="text-sm text-gray-400 text-center mt-6">
             Don&apos;t have an account?{' '}
-            <Link prefetch={false} href="/signup" className="text-[#FF9900] font-bold hover:underline">
+            <Link prefetch={false} href="/signup" className="text-[#8B5CF6] font-bold hover:underline">
               Sign Up Free
             </Link>
           </p>

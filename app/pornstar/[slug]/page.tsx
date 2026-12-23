@@ -68,8 +68,8 @@ export default async function PornstarSlugPage({
       <HomeClient initialVideos={initialVideos} initialQuery={name} initialPage={page} />
       {page === 1 && (
         <section className="max-w-7xl mx-auto px-4 pb-10">
-          <div className="bg-[#111] border border-gray-800 rounded-2xl p-6 space-y-3 text-xs sm:text-sm text-gray-400 leading-relaxed">
-            <h2 className="text-base sm:text-lg font-black text-[#FF9900]">
+          <div className="bg-[#0e0e16]/85 backdrop-blur-md border border-gray-800 rounded-2xl p-6 space-y-3 text-xs sm:text-sm text-gray-400 leading-relaxed">
+            <h2 className="text-base sm:text-lg font-black text-[#8B5CF6]">
               About {seo.displayName} on IndianSexVideo.tv (indiansexvideo.tv)
             </h2>
             {seo.articleParagraphs.map((para, i) => (

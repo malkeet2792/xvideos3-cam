@@ -104,10 +104,10 @@ export default function AdaptiveNarrowSearch({
   return (
     <section
       aria-label="Narrow Your Search"
-      className="mt-8 bg-[#111] border border-gray-800 rounded-2xl p-5"
+      className="mt-8 bg-[#0e0e16]/85 backdrop-blur-md border border-gray-800 rounded-2xl p-5"
     >
       <div className="flex items-center justify-between gap-2 mb-3">
-        <h2 className="text-base sm:text-lg font-black text-[#FF9900]">
+        <h2 className="text-base sm:text-lg font-black text-[#8B5CF6]">
           Narrow Your Search
         </h2>
         {clickedTerms.length > 0 && (
@@ -122,7 +122,7 @@ export default function AdaptiveNarrowSearch({
             prefetch={false}
             key={`${page}-${term}`}
             href={`/?q=${encodeURIComponent(term)}`}
-            className="text-xs bg-[#181818] hover:bg-[#FF9900] hover:text-black text-gray-300 px-3 py-1.5 rounded-full border border-gray-800 transition"
+            className="text-xs bg-[#161622] hover:bg-[#8B5CF6] hover:text-white text-gray-300 px-3 py-1.5 rounded-full border border-gray-800 transition"
           >
             {term}
           </Link>

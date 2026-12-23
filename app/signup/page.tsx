@@ -60,13 +60,13 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#ddd] flex flex-col">
+    <div className="min-h-screen bg-[#050507] text-[#ddd] flex flex-col">
       <ExoNativeAd position="top" />
 
       <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md bg-[#141414] border border-gray-800 rounded-2xl p-8 shadow-2xl">
+        <div className="w-full max-w-md bg-[#12121c] border border-gray-800 rounded-2xl p-8 shadow-2xl">
           <h1 className="text-2xl font-black text-white text-center mb-2">
-            Create Free <span className="text-[#FF9900]">IndianSexVideo.tv</span> Account
+            Create Free <span className="text-[#8B5CF6]">IndianSexVideo.tv</span> Account
           </h1>
           <p className="text-sm text-gray-400 text-center mb-6">
             Save your private watch history automatically when signed in.
@@ -107,7 +107,7 @@ export default function SignupPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full bg-[#222] border border-gray-700 focus:border-[#FF9900] rounded-xl px-4 py-3 text-white outline-none"
+                className="w-full bg-white/10 border border-gray-700 focus:border-[#8B5CF6] rounded-xl px-4 py-3 text-white outline-none"
               />
             </div>
 
@@ -120,7 +120,7 @@ export default function SignupPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-[#222] border border-gray-700 focus:border-[#FF9900] rounded-xl px-4 py-3 text-white outline-none"
+                className="w-full bg-white/10 border border-gray-700 focus:border-[#8B5CF6] rounded-xl px-4 py-3 text-white outline-none"
               />
             </div>
 
@@ -133,14 +133,14 @@ export default function SignupPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-[#222] border border-gray-700 focus:border-[#FF9900] rounded-xl px-4 py-3 text-white outline-none"
+                className="w-full bg-white/10 border border-gray-700 focus:border-[#8B5CF6] rounded-xl px-4 py-3 text-white outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-[#FF9900] hover:bg-[#ffaa33] text-black font-black rounded-xl transition disabled:opacity-60 cursor-pointer"
+              className="w-full py-3.5 bg-[#8B5CF6] hover:bg-[#ffaa33] text-black font-black rounded-xl transition disabled:opacity-60 cursor-pointer"
             >
               {loading ? 'Creating Account...' : 'CREATE ACCOUNT'}
             </button>
@@ -148,7 +148,7 @@ export default function SignupPage() {
 
           <p className="text-sm text-gray-400 text-center mt-6">
             Already have an account?{' '}
-            <Link prefetch={false} href="/login" className="text-[#FF9900] font-bold hover:underline">
+            <Link prefetch={false} href="/login" className="text-[#8B5CF6] font-bold hover:underline">
               Sign In
             </Link>
           </p>

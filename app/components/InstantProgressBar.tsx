@@ -88,7 +88,7 @@ function ProgressBarInner() {
       className="fixed top-0 left-0 right-0 z-[9999] h-[3px] bg-black/30 pointer-events-none"
     >
       <div
-        className="h-full bg-[#FF9900] transition-all duration-150 ease-out shadow-[0_0_8px_#FF9900]"
+        className="h-full bg-[#8B5CF6] transition-all duration-150 ease-out shadow-[0_0_8px_#8B5CF6]"
         style={{ width: `${width}%` }}
       />
     </div>

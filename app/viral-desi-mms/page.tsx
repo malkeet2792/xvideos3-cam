@@ -72,7 +72,7 @@ export default async function ViralDesiMmsPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#ddd]">
+    <div className="min-h-screen bg-[#050507] text-[#ddd]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -84,18 +84,18 @@ export default async function ViralDesiMmsPage({
       <main className="max-w-7xl mx-auto px-4 py-6">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="text-xs text-gray-400 mb-4 flex items-center gap-2">
-          <Link prefetch={false} href="/" className="hover:text-[#FF9900] transition">
+          <Link prefetch={false} href="/" className="hover:text-[#8B5CF6] transition">
             Home (IndianSexVideo.tv)
           </Link>
           <span>/</span>
-          <span className="text-[#FF9900] font-semibold">Viral Desi MMS</span>
+          <span className="text-[#8B5CF6] font-semibold">Viral Desi MMS</span>
         </nav>
 
         {/* Hero SEO Section + Clear Main Page CTA */}
-        <section className="bg-[#111] border border-gray-800 rounded-2xl p-5 sm:p-6 mb-6">
+        <section className="bg-[#0e0e16]/85 backdrop-blur-md border border-gray-800 rounded-2xl p-5 sm:p-6 mb-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <span className="inline-block bg-[#FF9900]/15 text-[#FF9900] border border-[#FF9900]/30 text-xs font-black px-3 py-1 rounded-full mb-2">
+              <span className="inline-block bg-[#8B5CF6]/15 text-[#8B5CF6] border border-[#8B5CF6]/30 text-xs font-black px-3 py-1 rounded-full mb-2">
                 🔥 TRENDING COLLECTION • UPDATED LIVE
               </span>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white leading-tight">
@@ -109,7 +109,7 @@ export default async function ViralDesiMmsPage({
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <Link prefetch={false}
                 href="/"
-                className="bg-[#FF9900] hover:bg-[#ffaa33] text-black font-black text-sm px-5 py-3 rounded-full shadow-lg transition"
+                className="bg-[#8B5CF6] hover:bg-[#ffaa33] text-black font-black text-sm px-5 py-3 rounded-full shadow-lg transition"
               >
                 Explore Main Website →
               </Link>
@@ -125,7 +125,7 @@ export default async function ViralDesiMmsPage({
 {/* Live Viral Desi MMS Video Grid */}
         <section aria-label="Viral Desi MMS Videos" className="mt-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg sm:text-xl font-black text-[#FF9900]">
+            <h2 className="text-lg sm:text-xl font-black text-[#8B5CF6]">
               Latest Viral Desi MMS Videos
             </h2>
             <span className="text-xs text-gray-400">Page {page}</span>
@@ -147,17 +147,17 @@ export default async function ViralDesiMmsPage({
           {page > 1 && (
             <Link prefetch={false}
               href={page === 2 ? '/viral-desi-mms' : `/viral-desi-mms?page=${page - 1}`}
-              className="px-6 py-3 bg-[#222] hover:bg-[#FF9900] hover:text-black rounded-full font-bold transition"
+              className="px-6 py-3 bg-white/10 hover:bg-[#8B5CF6] hover:text-white rounded-full font-bold transition"
             >
               ← Prev Page
             </Link>
           )}
-          <span className="px-4 py-2 bg-[#161616] rounded-full text-sm font-bold text-[#FF9900]">
+          <span className="px-4 py-2 bg-[#161622] rounded-full text-sm font-bold text-[#8B5CF6]">
             Page {page}
           </span>
           <Link prefetch={false}
             href={`/viral-desi-mms?page=${page + 1}`}
-            className="px-6 py-3 bg-[#222] hover:bg-[#FF9900] hover:text-black rounded-full font-bold transition"
+            className="px-6 py-3 bg-white/10 hover:bg-[#8B5CF6] hover:text-white rounded-full font-bold transition"
           >
             Next Page →
           </Link>
@@ -169,12 +169,12 @@ export default async function ViralDesiMmsPage({
 
         {/* Clean Editorial & Internal Linking Footer */}
         <footer className="mt-12 pt-8 border-t border-gray-800">
-          <h2 className="text-lg font-black text-[#FF9900] mb-2">
+          <h2 className="text-lg font-black text-[#8B5CF6] mb-2">
             About Viral Desi MMS on IndianSexVideo.tv (IndianSexVideo.tv)
           </h2>
           <p className="text-xs sm:text-sm text-gray-400 mb-5 leading-relaxed">
             Our Viral Desi MMS hub indexes newly uploaded Desi clips, Indian bhabhi videos, and HD streams directly so visitors can watch on mobile or desktop with instant timeline seeking. Return anytime to the{' '}
-            <Link prefetch={false} href="/" className="text-[#FF9900] hover:underline font-semibold">
+            <Link prefetch={false} href="/" className="text-[#8B5CF6] hover:underline font-semibold">
               IndianSexVideo.tv main page
             </Link>{' '}
             to browse all trending categories and live search results.
@@ -183,7 +183,7 @@ export default async function ViralDesiMmsPage({
           <div className="flex flex-wrap gap-2 mb-8">
             <Link prefetch={false}
               href="/"
-              className="text-xs bg-[#FF9900] text-black font-black px-3.5 py-1.5 rounded-full transition"
+              className="text-xs bg-[#8B5CF6] text-white font-black px-3.5 py-1.5 rounded-full transition"
             >
               ← Back to Main Page
             </Link>
@@ -191,7 +191,7 @@ export default async function ViralDesiMmsPage({
               <Link prefetch={false}
                 key={term}
                 href={`/category/${toCategorySlug(term)}`}
-                className="text-xs bg-[#161616] hover:bg-[#FF9900] hover:text-black text-gray-300 px-3 py-1.5 rounded-full border border-gray-800 transition"
+                className="text-xs bg-[#161622] hover:bg-[#8B5CF6] hover:text-white text-gray-300 px-3 py-1.5 rounded-full border border-gray-800 transition"
               >
                 {term}
               </Link>
@@ -200,16 +200,16 @@ export default async function ViralDesiMmsPage({
 
           <div className="pt-6 border-t border-gray-800/80 flex flex-wrap items-center justify-between gap-4 text-xs text-gray-400">
             <div className="flex flex-wrap items-center gap-4">
-              <Link prefetch={false} href="/terms" className="hover:text-[#FF9900] transition">
+              <Link prefetch={false} href="/terms" className="hover:text-[#8B5CF6] transition">
                 Terms of Service
               </Link>
-              <Link prefetch={false} href="/privacy" className="hover:text-[#FF9900] transition">
+              <Link prefetch={false} href="/privacy" className="hover:text-[#8B5CF6] transition">
                 Privacy Policy
               </Link>
-              <Link prefetch={false} href="/dmca" className="hover:text-[#FF9900] transition">
+              <Link prefetch={false} href="/dmca" className="hover:text-[#8B5CF6] transition">
                 DMCA / Takedown
               </Link>
-              <Link prefetch={false} href="/2257" className="hover:text-[#FF9900] transition">
+              <Link prefetch={false} href="/2257" className="hover:text-[#8B5CF6] transition">
                 18 U.S.C. § 2257
               </Link>
             </div>

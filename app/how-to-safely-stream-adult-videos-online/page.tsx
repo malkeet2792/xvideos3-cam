@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 
 export default function HowToSafelyStreamAdultVideosOnlinePage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#ddd]">
+    <div className="min-h-screen bg-[#050507] text-[#ddd]">
       <ExoNativeAd position="top" />
 
       <main className="max-w-4xl mx-auto px-4 py-10 space-y-6 text-sm leading-relaxed text-gray-300">
-        <h1 className="text-3xl font-black text-[#FF9900]">How to Safely Stream Adult Videos Online</h1>
+        <h1 className="text-3xl font-black text-[#8B5CF6]">How to Safely Stream Adult Videos Online</h1>
       <ExoNativeAd position="infeed" />
 
         <p>
@@ -82,7 +82,7 @@ export default function HowToSafelyStreamAdultVideosOnlinePage() {
           </ol>
           <div className="overflow-x-auto">
             <table className="w-full text-left border border-gray-800 text-xs sm:text-sm">
-              <thead className="bg-[#111] text-white">
+              <thead className="bg-[#0e0e16]/85 backdrop-blur-md text-white">
                 <tr>
                   <th className="p-2 border border-gray-800">Safety Practice</th>
                   <th className="p-2 border border-gray-800">What It Stops</th>

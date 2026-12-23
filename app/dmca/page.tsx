@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 
 export default function DmcaPage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#ddd]">
+    <div className="min-h-screen bg-[#050507] text-[#ddd]">
       <ExoNativeAd position="top" />
 
       <main className="max-w-4xl mx-auto px-4 py-10 space-y-6 text-sm leading-relaxed text-gray-300">
-        <h1 className="text-3xl font-black text-[#FF9900]">DMCA &amp; Content Removal Notice</h1>
+        <h1 className="text-3xl font-black text-[#8B5CF6]">DMCA &amp; Content Removal Notice</h1>
       <ExoNativeAd position="infeed" />
 
         <section className="space-y-2">
@@ -35,7 +35,7 @@ export default function DmcaPage() {
             <li>Your contact email and a statement of good-faith belief.</li>
           </ul>
           <p className="pt-2">
-            Send takedown notices to: <strong className="text-[#FF9900]">dmca@indiansexvideo.tv</strong>. Verified requests are processed within 24–48 hours.
+            Send takedown notices to: <strong className="text-[#8B5CF6]">dmca@indiansexvideo.tv</strong>. Verified requests are processed within 24–48 hours.
           </p>
         </section>
       </main>

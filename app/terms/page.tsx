@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#ddd]">
+    <div className="min-h-screen bg-[#050507] text-[#ddd]">
       <ExoNativeAd position="top" />
 
       <main className="max-w-4xl mx-auto px-4 py-10 space-y-6 text-sm leading-relaxed text-gray-300">
-        <h1 className="text-3xl font-black text-[#FF9900]">Terms of Service</h1>
+        <h1 className="text-3xl font-black text-[#8B5CF6]">Terms of Service</h1>
       <ExoNativeAd position="infeed" />
         <p className="text-xs text-gray-400">Last Updated: November 2026 • Domain: indiansexvideo.tv</p>
 
@@ -43,7 +43,7 @@ export default function TermsPage() {
           <h2 className="text-lg font-bold text-white">4. Intellectual Property &amp; DMCA</h2>
           <p>
             All trademarks and copyrights belong to their respective owners. To request removal of an indexed link, please follow the instructions on our{' '}
-            <Link prefetch={false} href="/dmca" className="text-[#FF9900] underline">
+            <Link prefetch={false} href="/dmca" className="text-[#8B5CF6] underline">
               DMCA &amp; Content Removal
             </Link>{' '}
             page.

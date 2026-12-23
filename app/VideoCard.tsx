@@ -201,7 +201,7 @@ export default function VideoCard({
       }}
       className="group bg-transparent flex flex-col w-full min-w-0 overflow-hidden"
     >
-      <div className="relative w-full aspect-video bg-[#111] overflow-hidden rounded-lg border border-gray-800/70">
+      <div className="relative w-full aspect-video bg-[#0e0e16]/85 backdrop-blur-md overflow-hidden rounded-lg border border-gray-800/70">
         <div
           className={`w-full h-full transition-transform duration-100 ease-out will-change-transform ${
             isTelegram ? '' : isPreviewing ? 'scale-[1.06]' : 'group-hover:scale-[1.06]'
@@ -212,7 +212,26 @@ export default function VideoCard({
             }
           }}
         >
-          <SmartThumbnail src={activePrimary} alt={video.title} priority={priority} noZoom={isTelegram} />
+          {!isTelegram && frames.length >= 3 ? (
+            <div className="grid grid-cols-3 w-full h-full gap-0">
+              {[
+                frames[Math.floor((frames.length - 1) * 0.2)] || activePrimary,
+                frames[Math.floor((frames.length - 1) * 0.5)] || activePrimary,
+                frames[Math.floor((frames.length - 1) * 0.8)] || activePrimary,
+              ].map((panelSrc, pIdx) => (
+                <img
+                  key={pIdx}
+                  src={panelSrc}
+                  alt={pIdx === 0 ? video.title : ""}
+                  referrerPolicy="no-referrer"
+                  loading={priority ? "eager" : "lazy"}
+                  className="w-full h-full object-cover object-center"
+                />
+              ))}
+            </div>
+          ) : (
+            <SmartThumbnail src={activePrimary} alt={video.title} priority={priority} noZoom={isTelegram} />
+          )}
 
           {activePreviewSrc && activePreviewSrc !== primary && (
             <img
@@ -225,29 +244,34 @@ export default function VideoCard({
           )}
         </div>
 
-        <div className="absolute bottom-1.5 right-1.5 flex items-center gap-1 bg-black/85 px-1.5 py-0.5 rounded text-[11px] font-bold">
-          <span className="text-[#FF9900] tracking-tight">HD</span>
-          <span className="text-white">{durationText}</span>
+        <div className="absolute bottom-2 left-2 flex items-center gap-1.5 bg-black/65 backdrop-blur-md border border-white/15 px-2 py-0.5 rounded-full text-[11px] font-semibold text-white">
+          <span>{durationText}</span>
+          <span className="text-[10px] font-bold bg-[#8B5CF6]/90 text-white px-1.5 py-[1px] rounded-full tracking-wide">HD</span>
         </div>
+        {ratingText && (
+          <div className="absolute bottom-2 right-2 flex items-center gap-1 bg-black/65 backdrop-blur-md border border-emerald-400/25 px-2 py-0.5 rounded-full text-[11px] font-bold text-emerald-400">
+            <span>👍</span>
+            <span>{ratingText}</span>
+          </div>
+        )}
 
         {isPreviewing && frames.length > 1 && (
           <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-black/60 pointer-events-none">
             <div
-              className="h-full bg-[#FF9900] transition-all duration-150"
+              className="h-full bg-[#8B5CF6] transition-all duration-150"
               style={{ width: `${progressPct}%` }}
             />
           </div>
         )}
       </div>
 
-      <div className="pt-2 pb-1 px-0.5">
-        <h3 className="text-[#e5e5e5] group-hover:text-[#FF9900] text-[14px] sm:text-[13.5px] font-semibold line-clamp-2 leading-snug transition-colors duration-100">
+      <div className="pt-2.5 pb-1 px-1">
+        <h3 className="text-[#f5f3ff] group-hover:text-[#c084fc] text-[14px] sm:text-[13.5px] font-semibold line-clamp-2 leading-snug transition-colors duration-150">
           {video.title}
         </h3>
-        <div className="mt-1 flex items-center gap-3 text-[12px] text-[#969696]">
-          <span className="text-[#b5b5b5] font-medium truncate capitalize">{primaryTag}</span>
-          {viewsText && <span>{viewsText} views</span>}
-          {ratingText && <span className="text-[#c6c6c6]">👍 {ratingText}</span>}
+        <div className="mt-1 flex items-center gap-2 text-[11.5px] text-zinc-400">
+          <span className="text-zinc-300 font-medium truncate capitalize">{primaryTag}</span>
+          {viewsText && <span>• {viewsText} views</span>}
         </div>
       </div>
     </article>

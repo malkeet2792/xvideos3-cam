@@ -90,7 +90,7 @@ export default function RootLayout({
         <meta name="google-adsense-account" content="ca-pub-2014909859491780" />
         <meta name="6a97888e-site-verification" content="0341a595b464c7e0c932ab9ace1ca86a" />
       </head>
-      <body className="bg-[#0a0a0a] text-[#ddd]">
+      <body className="bg-[#050507] text-[#ddd]">
         <InstantProgressBar />
         <ClickLearningTracker />
         <UserIntentTracker />

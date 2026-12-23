@@ -171,8 +171,8 @@ export default function WebSeriesDirectoryPage() {
       <ExoNativeAd position="top" />
 
       <main className="max-w-[1360px] mx-auto px-4 py-6">
-        <section className="bg-[#0d0d0d] border border-gray-800 rounded-2xl p-5 sm:p-7">
-          <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-[#FF9900]/15 text-[#FF9900] border border-[#FF9900]/30 px-3 py-1 rounded-full">
+        <section className="bg-[#0a0a10] border border-gray-800 rounded-2xl p-5 sm:p-7">
+          <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-[#8B5CF6]/15 text-[#8B5CF6] border border-[#8B5CF6]/30 px-3 py-1 rounded-full">
             Indian &amp; Hindi OTT Hub
           </span>
           <h1 className="mt-3 text-2xl sm:text-4xl font-black text-white leading-tight">
@@ -189,7 +189,7 @@ export default function WebSeriesDirectoryPage() {
 
         <section aria-label="Featured 18+ Web Series Hubs" className="mt-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg sm:text-xl font-black text-[#FF9900]">
+            <h2 className="text-lg sm:text-xl font-black text-[#8B5CF6]">
               Browse by Web Series Label &amp; Genre
             </h2>
             <span className="text-xs text-gray-400">6 Curated Hubs</span>
@@ -201,18 +201,18 @@ export default function WebSeriesDirectoryPage() {
                 key={hub.href}
                 prefetch={false}
                 href={hub.href}
-                className="group bg-[#111] hover:bg-[#161616] border border-gray-800 hover:border-[#FF9900] rounded-2xl p-5 flex flex-col justify-between transition"
+                className="group bg-[#0e0e16]/85 backdrop-blur-md hover:bg-[#161622] border border-gray-800 hover:border-[#8B5CF6] rounded-2xl p-5 flex flex-col justify-between transition"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <span className="text-[10px] font-extrabold tracking-wider uppercase text-[#FF9900] bg-black px-2.5 py-0.5 rounded border border-[#FF9900]/30">
+                    <span className="text-[10px] font-extrabold tracking-wider uppercase text-[#8B5CF6] bg-black px-2.5 py-0.5 rounded border border-[#8B5CF6]/30">
                       {hub.badge}
                     </span>
-                    <span className="text-xs text-gray-400 group-hover:text-[#FF9900] transition">
+                    <span className="text-xs text-gray-400 group-hover:text-[#8B5CF6] transition">
                       Open Feed →
                     </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#FF9900] transition">
+                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#8B5CF6] transition">
                     {hub.name}
                   </h3>
                   <p className="mt-2 text-xs text-gray-400 leading-relaxed">
@@ -237,7 +237,7 @@ export default function WebSeriesDirectoryPage() {
 
         <section
           aria-label="Popular Episode Searches"
-          className="mt-8 bg-[#111] border border-gray-800 rounded-2xl p-5"
+          className="mt-8 bg-[#0e0e16]/85 backdrop-blur-md border border-gray-800 rounded-2xl p-5"
         >
           <h2 className="text-base sm:text-lg font-black text-white">
             Trending 18+ Web Series &amp; Episode Searches
@@ -251,7 +251,7 @@ export default function WebSeriesDirectoryPage() {
                 key={item.query}
                 prefetch={false}
                 href={`/?q=${encodeURIComponent(item.query)}`}
-                className="text-xs bg-[#181818] hover:bg-[#FF9900] hover:text-black text-gray-200 font-semibold px-3.5 py-1.5 rounded-full border border-gray-800 transition"
+                className="text-xs bg-[#161622] hover:bg-[#8B5CF6] hover:text-white text-gray-200 font-semibold px-3.5 py-1.5 rounded-full border border-gray-800 transition"
               >
                 {item.label}
               </Link>

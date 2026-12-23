@@ -63,7 +63,7 @@ const INSTANT_PORNSTARS = [
 ];
 
 const HINT_BADGE: Record<SearchHint['type'], { text: string; cls: string }> = {
-  desi: { text: 'MMS/DESI', cls: 'bg-[#FF9900]/20 text-[#FF9900]' },
+  desi: { text: 'MMS/DESI', cls: 'bg-[#8B5CF6]/20 text-[#8B5CF6]' },
   category: { text: 'CAT', cls: 'bg-blue-500/20 text-blue-300' },
   pornstar: { text: 'STAR', cls: 'bg-pink-500/20 text-pink-300' },
   video: { text: 'REEL', cls: 'bg-neutral-700 text-neutral-300' },
@@ -796,18 +796,18 @@ export default function ReelsClient({ initialVideos }: { initialVideos: ReelVide
         <div className="max-w-md mx-auto flex items-center justify-between gap-2 pointer-events-auto">
           <Link prefetch={false}
             href="/"
-            className="flex items-center gap-1 bg-black/55 hover:bg-[#FF9900] hover:text-black text-white px-3 py-1 rounded-full text-xs font-black border border-white/15 backdrop-blur-md transition shrink-0"
+            className="flex items-center gap-1 bg-black/55 hover:bg-[#8B5CF6] hover:text-white text-white px-3 py-1 rounded-full text-xs font-black border border-white/15 backdrop-blur-md transition shrink-0"
           >
             <span>←</span>
             <span>HOME</span>
           </Link>
 
           <div className="flex items-center gap-0.5 text-base font-black tracking-tight drop-shadow">
-            <span className="text-white">Desi</span><span className="text-[#FF9900]">Reels</span></div>
+            <span className="text-white">Desi</span><span className="text-[#8B5CF6]">Reels</span></div>
 
           <Link prefetch={false}
             href="/history"
-            className="bg-black/55 hover:bg-[#FF9900] hover:text-black text-white px-3 py-1 rounded-full text-xs font-bold border border-white/15 backdrop-blur-md transition shrink-0"
+            className="bg-black/55 hover:bg-[#8B5CF6] hover:text-white text-white px-3 py-1 rounded-full text-xs font-bold border border-white/15 backdrop-blur-md transition shrink-0"
           >
             🕒 History
           </Link>
@@ -829,7 +829,7 @@ export default function ReelsClient({ initialVideos }: { initialVideos: ReelVide
               onKeyDown={handleSearchKeyDown}
               placeholder="Search reels..."
               autoComplete="off"
-              className="w-full bg-black/65 border border-white/20 focus:border-[#FF9900] rounded-full pl-3.5 pr-14 py-1.5 text-xs text-white placeholder-gray-300 backdrop-blur-md outline-none"
+              className="w-full bg-black/65 border border-white/20 focus:border-[#8B5CF6] rounded-full pl-3.5 pr-14 py-1.5 text-xs text-white placeholder-gray-300 backdrop-blur-md outline-none"
             />
             {searchInput && (
               <button
@@ -848,14 +848,14 @@ export default function ReelsClient({ initialVideos }: { initialVideos: ReelVide
             <button
               type="submit"
               aria-label="Search reels"
-              className="absolute right-1 bg-[#FF9900] hover:bg-[#ffaa33] text-black font-black rounded-full w-6 h-6 flex items-center justify-center text-xs cursor-pointer"
+              className="absolute right-1 bg-[#8B5CF6] hover:bg-[#ffaa33] text-black font-black rounded-full w-6 h-6 flex items-center justify-center text-xs cursor-pointer"
             >
               🔍
             </button>
           </form>
 
           {showHints && searchInput.trim().length > 0 && hints.length > 0 && (
-            <div className="absolute left-0 right-0 mt-1.5 bg-[#161616]/95 border border-gray-700 rounded-2xl shadow-2xl z-50 max-h-56 overflow-y-auto backdrop-blur-md">
+            <div className="absolute left-0 right-0 mt-1.5 bg-[#161622]/95 border border-gray-700 rounded-2xl shadow-2xl z-50 max-h-56 overflow-y-auto backdrop-blur-md">
               {hints.map((hint, idx) => {
                 const badge = HINT_BADGE[hint.type];
                 return (
@@ -868,8 +868,8 @@ export default function ReelsClient({ initialVideos }: { initialVideos: ReelVide
                     }}
                     className={`w-full px-3.5 py-2 text-left flex items-center justify-between gap-2 border-b border-gray-800/60 text-xs transition cursor-pointer ${
                       idx === activeHintIdx
-                        ? 'bg-[#FF9900]/25 text-white'
-                        : 'hover:bg-[#222] text-gray-200'
+                        ? 'bg-[#8B5CF6]/25 text-white'
+                        : 'hover:bg-white/10 text-gray-200'
                     }`}
                   >
                     <span className="truncate font-medium">{hint.label}</span>
@@ -891,8 +891,8 @@ export default function ReelsClient({ initialVideos }: { initialVideos: ReelVide
               onClick={() => handleCategoryChange(cat.query)}
               className={`px-3 py-1 rounded-full text-[11px] font-bold shrink-0 backdrop-blur-md transition border cursor-pointer ${
                 activeCategory === cat.query
-                  ? 'bg-[#FF9900] text-black border-[#FF9900]'
-                  : 'bg-black/55 text-gray-200 border-white/15 hover:border-[#FF9900]'
+                  ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
+                  : 'bg-black/55 text-gray-200 border-white/15 hover:border-[#8B5CF6]'
               }`}
             >
               {cat.label}
@@ -902,14 +902,14 @@ export default function ReelsClient({ initialVideos }: { initialVideos: ReelVide
       </header>
 
       {toast && (
-        <div className="fixed top-36 left-1/2 -translate-x-1/2 z-50 bg-[#FF9900] text-black text-xs font-black px-4 py-1.5 rounded-full shadow-xl pointer-events-none">
+        <div className="fixed top-36 left-1/2 -translate-x-1/2 z-50 bg-[#8B5CF6] text-white text-xs font-black px-4 py-1.5 rounded-full shadow-xl pointer-events-none">
           {toast}
         </div>
       )}
 
       {loading ? (
         <div className="h-[100dvh] w-full flex flex-col items-center justify-center gap-3 bg-black">
-          <div className="w-10 h-10 border-4 border-[#FF9900] border-t-transparent rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-[#8B5CF6] border-t-transparent rounded-full animate-spin" />
           <p className="text-sm font-bold text-gray-400">
             {activeSearchQuery
               ? `Loading "${activeSearchQuery}" Reels...`
@@ -924,7 +924,7 @@ export default function ReelsClient({ initialVideos }: { initialVideos: ReelVide
           <button
             type="button"
             onClick={() => handleCategoryChange(FOR_YOU_KEY)}
-            className="px-5 py-2 bg-[#FF9900] text-black text-xs font-black rounded-full cursor-pointer"
+            className="px-5 py-2 bg-[#8B5CF6] text-white text-xs font-black rounded-full cursor-pointer"
           >
             Load Fresh For You Reels
           </button>
@@ -1005,7 +1005,7 @@ export default function ReelsClient({ initialVideos }: { initialVideos: ReelVide
                         className={`w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md border transition ${
                           isLiked
                             ? 'bg-red-500 border-red-400 text-white scale-105'
-                            : 'bg-black/55 border-white/25 text-white group-hover:border-[#FF9900]'
+                            : 'bg-black/55 border-white/25 text-white group-hover:border-[#8B5CF6]'
                         }`}
                       >
                         <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -1024,7 +1024,7 @@ export default function ReelsClient({ initialVideos }: { initialVideos: ReelVide
                       aria-label="Share reel"
                       className="flex flex-col items-center gap-0.5 cursor-pointer group"
                     >
-                      <div className="w-9 h-9 rounded-full bg-black/55 border border-white/25 group-hover:border-[#FF9900] flex items-center justify-center backdrop-blur-md transition">
+                      <div className="w-9 h-9 rounded-full bg-black/55 border border-white/25 group-hover:border-[#8B5CF6] flex items-center justify-center backdrop-blur-md transition">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-4 h-4">
                           <circle cx="18" cy="5" r="3" />
                           <circle cx="6" cy="12" r="3" />
@@ -1046,8 +1046,8 @@ export default function ReelsClient({ initialVideos }: { initialVideos: ReelVide
                       <div
                         className={`w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md border transition ${
                           isUnmuted
-                            ? 'bg-[#FF9900] border-[#FF9900] text-black shadow-md'
-                            : 'bg-black/70 border-white/30 text-white group-hover:border-[#FF9900]'
+                            ? 'bg-[#8B5CF6] border-[#8B5CF6] text-black shadow-md'
+                            : 'bg-black/70 border-white/30 text-white group-hover:border-[#8B5CF6]'
                         }`}
                       >
                         {isUnmuted ? (
@@ -1073,7 +1073,7 @@ export default function ReelsClient({ initialVideos }: { initialVideos: ReelVide
                   {/* Bottom Title & Metadata */}
                   <div className="absolute bottom-14 left-3.5 right-14 z-30 pointer-events-none">
                     <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                      <span className="bg-[#FF9900] text-black text-[10px] font-black px-2 py-0.5 rounded-full">
+                      <span className="bg-[#8B5CF6] text-white text-[10px] font-black px-2 py-0.5 rounded-full">
                         {activeBadgeText}
                       </span>
                       <span className="bg-black/60 text-white text-[11px] font-bold px-2 py-0.5 rounded-full border border-white/15">
@@ -1098,7 +1098,7 @@ export default function ReelsClient({ initialVideos }: { initialVideos: ReelVide
           })}
 
           {loadingMore && (
-            <div className="h-24 flex items-center justify-center bg-black text-xs font-bold text-[#FF9900]">
+            <div className="h-24 flex items-center justify-center bg-black text-xs font-bold text-[#8B5CF6]">
               Loading more fresh reels...
             </div>
           )}

@@ -51,7 +51,7 @@ const SIDEBAR_VIDEO_LINKS = [
 ];
 
 const HINT_BADGE: Record<SearchHint['type'], { text: string; cls: string }> = {
-  desi: { text: 'DESI', cls: 'bg-[#FF9900]/20 text-[#FF9900]' },
+  desi: { text: 'DESI', cls: 'bg-[#8B5CF6]/20 text-[#8B5CF6]' },
   category: { text: 'CAT', cls: 'bg-blue-500/20 text-blue-300' },
   pornstar: { text: 'STAR', cls: 'bg-pink-500/20 text-pink-300' },
   video: { text: 'VIDEO', cls: 'bg-neutral-700 text-neutral-300' },
@@ -369,13 +369,13 @@ export default function WatchClient({
     : [];
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#ddd]">
-      <header className="bg-[#111] px-4 py-3 border-b border-gray-800 sticky top-0 z-50">
+    <div className="min-h-screen bg-[#050507] text-[#ddd]">
+      <header className="bg-[#0e0e16]/85 backdrop-blur-md px-4 py-3 border-b border-gray-800 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
           <button
             onClick={() => setShowMenu(!showMenu)}
             aria-label="Menu"
-            className="text-4xl text-[#FF9900] shrink-0"
+            className="text-4xl text-[#8B5CF6] shrink-0"
           >
             ☰
           </button>
@@ -396,20 +396,20 @@ export default function WatchClient({
                 onKeyDown={handleSearchKeyDown}
                 placeholder="Search desi videos, desi mms, bhabhi, pornstars..."
                 autoComplete="off"
-                className="w-full bg-[#222] border-2 border-[#FF9900] text-white pl-4 pr-12 py-2 rounded-full outline-none placeholder-gray-400 text-sm sm:text-base"
+                className="w-full bg-white/10 border-2 border-[#8B5CF6] text-white pl-4 pr-12 py-2 rounded-full outline-none placeholder-gray-400 text-sm sm:text-base"
               />
               <button
                 type="submit"
                 aria-label="Search"
-                className="absolute right-1.5 bg-[#FF9900] text-black font-bold rounded-full w-8 h-8 flex items-center justify-center hover:bg-[#ffaa33]"
+                className="absolute right-1.5 bg-[#8B5CF6] text-white font-bold rounded-full w-8 h-8 flex items-center justify-center hover:bg-[#ffaa33]"
               >
                 🔍
               </button>
             </form>
 
             {showHints && searchInput.trim().length > 0 && hints.length > 0 && (
-              <div className="absolute left-0 right-0 mt-2 bg-[#161616] border border-gray-700 rounded-none shadow-2xl z-[10001] max-h-[60vh] overflow-y-auto">
-                <div className="px-4 py-2 text-xs text-gray-400 border-b border-gray-800 flex justify-between items-center sticky top-0 bg-[#161616]">
+              <div className="absolute left-0 right-0 mt-2 bg-[#161622] border border-gray-700 rounded-none shadow-2xl z-[10001] max-h-[60vh] overflow-y-auto">
+                <div className="px-4 py-2 text-xs text-gray-400 border-b border-gray-800 flex justify-between items-center sticky top-0 bg-[#161622]">
                   <span>Suggestions ({hints.length})</span>
                   <button
                     type="button"
@@ -431,8 +431,8 @@ export default function WatchClient({
                       }}
                       className={`w-full px-4 py-2.5 text-left flex items-center justify-between gap-3 border-b border-gray-800/60 transition ${
                         idx === activeHintIdx
-                          ? 'bg-[#FF9900]/20 text-white'
-                          : 'hover:bg-[#222] text-gray-200'
+                          ? 'bg-[#8B5CF6]/20 text-white'
+                          : 'hover:bg-white/10 text-gray-200'
                       }`}
                     >
                       <span className="truncate text-sm md:text-base">{hint.label}</span>
@@ -448,14 +448,14 @@ export default function WatchClient({
 
           <Link prefetch={false}
             href="/reels"
-            className="bg-[#FF9900] hover:bg-[#ffaa33] text-black font-black text-xs md:text-sm px-3 py-1.5 rounded-full flex items-center gap-1 shrink-0 transition"
+            className="bg-[#8B5CF6] hover:bg-[#ffaa33] text-black font-black text-xs md:text-sm px-3 py-1.5 rounded-full flex items-center gap-1 shrink-0 transition"
           >
             <span>▶</span>
             <span>REELS</span>
           </Link>
 
           <Link prefetch={false} href="/" onClick={scrollTopNow} className="text-xl sm:text-2xl md:text-3xl font-black tracking-tighter shrink-0" aria-label="IndianSexVideo.tv">
-            <span className="text-[#FF9900]">INDIANSEXVIDEO</span><span className="text-white">.TV</span></Link>
+            <span className="text-[#8B5CF6]">INDIANSEXVIDEO</span><span className="text-white">.TV</span></Link>
         </div>
       </header>
 
@@ -483,7 +483,7 @@ export default function WatchClient({
                   key={item.slug}
                   href={`/category/${item.slug}`}
                   onClick={closeSidebar}
-                  className="flex items-center gap-3 bg-[#222] rounded-none p-3 w-full text-left hover:bg-[#FF9900] hover:text-black text-white transition"
+                  className="flex items-center gap-3 bg-white/10 rounded-none p-3 w-full text-left hover:bg-[#8B5CF6] hover:text-white text-white transition"
                 >
                   <span className="text-xl">{item.icon}</span>
                   <span>{item.label}</span>
@@ -493,15 +493,15 @@ export default function WatchClient({
           )}
 
           <Link prefetch={false} href="/category/desi" onClick={closeSidebar} className="px-6 py-4 text-yellow-400 text-lg font-medium flex items-center gap-3 border-b border-gray-700">🔥 DESI VIDEOS</Link>
-          <Link prefetch={false} href="/reels" onClick={closeSidebar} className="px-6 py-4 text-[#FF9900] text-lg font-black flex items-center gap-3 border-b border-gray-700">🎬 REELS (SWIPE)</Link>
+          <Link prefetch={false} href="/reels" onClick={closeSidebar} className="px-6 py-4 text-[#8B5CF6] text-lg font-black flex items-center gap-3 border-b border-gray-700">🎬 REELS (SWIPE)</Link>
           <Link prefetch={false} href="/category/viral-desi-mms" onClick={closeSidebar} className="px-6 py-4 text-yellow-400 text-lg font-medium flex items-center gap-3 border-b border-gray-700">⚡ VIRAL DESI MMS</Link>
           <Link prefetch={false} href="/category/4k" onClick={closeSidebar} className="px-6 py-4 text-yellow-400 text-lg font-medium flex items-center gap-3 border-b border-gray-700">4K PORN</Link>
           <Link prefetch={false} href="/category/best-videos" onClick={closeSidebar} className="px-6 py-4 text-yellow-400 text-lg font-medium flex items-center gap-3 border-b border-gray-700">BEST VIDEOS</Link>
           <Link prefetch={false} href="/categories" onClick={closeSidebar} className="px-6 py-4 text-yellow-400 text-lg font-medium flex items-center gap-3 border-b border-gray-700">▶ CATEGORIES</Link>
           <Link prefetch={false} href="/pornstars" onClick={closeSidebar} className="px-6 py-4 text-yellow-400 text-lg font-medium flex items-center gap-3 border-b border-gray-700">▶ PORNSTARS</Link>
           <Link prefetch={false} href="/history" onClick={closeSidebar} className="px-6 py-4 text-yellow-400 text-lg font-medium flex items-center gap-3 border-b border-gray-700">🕒 WATCH HISTORY</Link>
-          <Link prefetch={false} href="/login" onClick={closeSidebar} className="px-6 py-4 text-white text-lg font-medium flex items-center gap-3 border-b border-gray-700 hover:text-[#FF9900]">🔑 SIGN IN</Link>
-          <Link prefetch={false} href="/signup" onClick={closeSidebar} className="px-6 py-4 text-[#FF9900] text-lg font-bold flex items-center gap-3 border-b border-gray-700">✨ SIGN UP</Link>
+          <Link prefetch={false} href="/login" onClick={closeSidebar} className="px-6 py-4 text-white text-lg font-medium flex items-center gap-3 border-b border-gray-700 hover:text-[#8B5CF6]">🔑 SIGN IN</Link>
+          <Link prefetch={false} href="/signup" onClick={closeSidebar} className="px-6 py-4 text-[#8B5CF6] text-lg font-bold flex items-center gap-3 border-b border-gray-700">✨ SIGN UP</Link>
         </div>
       )}
 
@@ -512,7 +512,7 @@ export default function WatchClient({
           poster={video?.default_thumb?.src}
         />
       <ExoNativeAd position="infeed" />
-<div className="mt-6 bg-[#111] p-6 rounded-none border border-gray-800">
+<div className="mt-6 bg-[#0e0e16]/85 backdrop-blur-md p-6 rounded-none border border-gray-800">
           <h1 className="text-white text-2xl md:text-3xl font-black mb-2 leading-snug">
             {video?.title || 'HD Desi & Viral Video Stream'}
           </h1>
@@ -521,10 +521,10 @@ export default function WatchClient({
             {video && (
               <span>⏱️ {formatDuration(video.length_sec, video.length_min)}</span>
             )}
-            <span className="text-[#FF9900] font-bold">HD • FREE STREAM</span>
+            <span className="text-[#8B5CF6] font-bold">HD • FREE STREAM</span>
           </div>
 
-          <h2 className="text-[#FF9900] text-lg font-bold mb-2">Video Description</h2>
+          <h2 className="text-[#8B5CF6] text-lg font-bold mb-2">Video Description</h2>
           <p className="text-gray-300 leading-relaxed">
             Watch {video?.title || 'this full HD video'} on IndianSexVideo.tv (indiansexvideo.tv).<br />
             Free HD porn video streaming with fast IndianSexVideo.tv quality, viral Desi MMS, and top pornstars.
@@ -543,7 +543,7 @@ export default function WatchClient({
                       key={tag}
                       href={`/category/${slug}`}
                       onClick={scrollTopNow}
-                      className="bg-[#222] hover:bg-[#FF9900] hover:text-black text-xs font-semibold px-3 py-1.5 rounded-full transition"
+                      className="bg-white/10 hover:bg-[#8B5CF6] hover:text-white text-xs font-semibold px-3 py-1.5 rounded-full transition"
                     >
                       #{tag}
                     </Link>
@@ -555,7 +555,7 @@ export default function WatchClient({
         </div>
 <section id="similar-videos-section" className="mt-10">
           <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-            <h2 className="text-[#FF9900] text-xl md:text-2xl font-black">
+            <h2 className="text-[#8B5CF6] text-xl md:text-2xl font-black">
               Similar Videos
             </h2>
           </div>
@@ -567,8 +567,8 @@ export default function WatchClient({
                 onClick={() => handleTopicSelect('ALL')}
                 className={`px-4 py-1.5 rounded-full text-xs md:text-sm font-bold shrink-0 transition border ${
                   activeTopic === 'ALL'
-                    ? 'bg-[#FF9900] text-black border-[#FF9900]'
-                    : 'bg-[#161616] text-gray-300 border-gray-800 hover:border-[#FF9900]'
+                    ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
+                    : 'bg-[#161622] text-gray-300 border-gray-800 hover:border-[#8B5CF6]'
                 }`}
               >
                 All Matched ({detectedTopics.join(' + ')})
@@ -580,8 +580,8 @@ export default function WatchClient({
                   onClick={() => handleTopicSelect(topic)}
                   className={`px-4 py-1.5 rounded-full text-xs md:text-sm font-bold shrink-0 transition border ${
                     activeTopic === topic
-                      ? 'bg-[#FF9900] text-black border-[#FF9900]'
-                      : 'bg-[#161616] text-gray-300 border-gray-800 hover:border-[#FF9900]'
+                      ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
+                      : 'bg-[#161622] text-gray-300 border-gray-800 hover:border-[#8B5CF6]'
                   }`}
                 >
                   {topic}
@@ -627,16 +627,16 @@ export default function WatchClient({
           <button
             onClick={() => handleRelatedPageChange(relatedPage - 1)}
             disabled={relatedPage <= 1}
-            className="px-6 py-3 bg-[#222] hover:bg-[#FF9900] hover:text-black rounded-full font-bold disabled:opacity-40 transition"
+            className="px-6 py-3 bg-white/10 hover:bg-[#8B5CF6] hover:text-white rounded-full font-bold disabled:opacity-40 transition"
           >
             ← Prev Page
           </button>
-          <span className="px-4 py-2 bg-[#161616] rounded-full text-sm font-bold text-[#FF9900]">
+          <span className="px-4 py-2 bg-[#161622] rounded-full text-sm font-bold text-[#8B5CF6]">
             Page {relatedPage}
           </span>
           <button
             onClick={() => handleRelatedPageChange(relatedPage + 1)}
-            className="px-6 py-3 bg-[#222] hover:bg-[#FF9900] hover:text-black rounded-full font-bold transition"
+            className="px-6 py-3 bg-white/10 hover:bg-[#8B5CF6] hover:text-white rounded-full font-bold transition"
           >
             Next Page →
           </button>
@@ -647,7 +647,7 @@ export default function WatchClient({
 
         {/* SEO Category Hub + Compliance Footer */}
         <footer className="mt-12 pt-8 border-t border-gray-800">
-          <h2 className="text-lg font-black text-[#FF9900] mb-3">
+          <h2 className="text-lg font-black text-[#8B5CF6] mb-3">
             Popular Desi Videos, Viral MMS &amp; HD Categories
           </h2>
           <p className="text-xs text-gray-400 mb-4 leading-relaxed">
@@ -659,7 +659,7 @@ export default function WatchClient({
                 key={term}
                 href={`/category/${toCategorySlug(term)}`}
                 onClick={scrollTopNow}
-                className="text-xs bg-[#161616] hover:bg-[#FF9900] hover:text-black text-gray-300 px-3 py-1.5 rounded-full border border-gray-800 transition"
+                className="text-xs bg-[#161622] hover:bg-[#8B5CF6] hover:text-white text-gray-300 px-3 py-1.5 rounded-full border border-gray-800 transition"
               >
                 {term}
               </Link>
@@ -668,19 +668,19 @@ export default function WatchClient({
 
           <div className="pt-6 border-t border-gray-800/80 flex flex-wrap items-center justify-between gap-4 text-xs text-gray-400">
             <div className="flex flex-wrap items-center gap-4">
-              <Link prefetch={false} href="/terms" className="hover:text-[#FF9900] transition">
+              <Link prefetch={false} href="/terms" className="hover:text-[#8B5CF6] transition">
                 Terms of Service
               </Link>
-              <Link prefetch={false} href="/privacy" className="hover:text-[#FF9900] transition">
+              <Link prefetch={false} href="/privacy" className="hover:text-[#8B5CF6] transition">
                 Privacy Policy
               </Link>
-              <Link prefetch={false} href="/dmca" className="hover:text-[#FF9900] transition">
+              <Link prefetch={false} href="/dmca" className="hover:text-[#8B5CF6] transition">
                 DMCA / Takedown
               </Link>
-              <Link prefetch={false} href="/2257" className="hover:text-[#FF9900] transition">
+              <Link prefetch={false} href="/2257" className="hover:text-[#8B5CF6] transition">
                 18 U.S.C. § 2257
               </Link>
-              <Link prefetch={false} href="/api/feed.xml" className="hover:text-[#FF9900] transition">
+              <Link prefetch={false} href="/api/feed.xml" className="hover:text-[#8B5CF6] transition">
                 MRSS Feed
               </Link>
             </div>

@@ -79,14 +79,14 @@ export default function SiteHeader({
 
   return (
     <>
-      <header className="bg-[#111] px-4 py-3 border-b border-gray-800 sticky top-0 z-50">
+      <header className="bg-[#0e0e16]/85 backdrop-blur-md px-4 py-3 border-b border-gray-800 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open menu"
-              className="p-2 rounded-lg bg-[#1a1a1a] hover:bg-[#262626] border border-gray-800 hover:border-[#FF9900] text-white transition cursor-pointer"
+              className="p-2 rounded-lg bg-[#1a1a1a] hover:bg-[#262626] border border-gray-800 hover:border-[#8B5CF6] text-white transition cursor-pointer"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -105,7 +105,7 @@ export default function SiteHeader({
               href="/"
               className="text-2xl sm:text-3xl font-black tracking-tighter shrink-0"
             >
-              <span className="text-[#FF9900]">INDIANSEXVIDEO</span>
+              <span className="text-[#8B5CF6]">INDIANSEXVIDEO</span>
               <span className="text-white">.TV</span>
             </Link>
           </div>
@@ -122,7 +122,7 @@ export default function SiteHeader({
             <Link
               prefetch={false}
               href="/reels"
-              className="bg-[#FF9900] hover:bg-[#ffaa33] text-black font-black text-xs px-3.5 py-2 rounded-full transition"
+              className="bg-[#8B5CF6] hover:bg-[#ffaa33] text-black font-black text-xs px-3.5 py-2 rounded-full transition"
             >
               ▶ REELS
             </Link>
@@ -138,10 +138,10 @@ export default function SiteHeader({
             aria-hidden="true"
           />
 
-          <aside className="relative z-10 w-80 max-w-[86vw] h-full bg-[#111] border-r border-gray-800 p-4 flex flex-col gap-2.5 shadow-2xl">
+          <aside className="relative z-10 w-80 max-w-[86vw] h-full bg-[#0e0e16]/85 backdrop-blur-md border-r border-gray-800 p-4 flex flex-col gap-2.5 shadow-2xl">
             <div className="flex items-center justify-between pb-2.5 border-b border-gray-800 shrink-0">
               <span className="text-lg font-black tracking-tighter">
-                <span className="text-[#FF9900]">INDIANSEXVIDEO</span>
+                <span className="text-[#8B5CF6]">INDIANSEXVIDEO</span>
                 <span className="text-white">.TV</span>
               </span>
               <button
@@ -159,7 +159,7 @@ export default function SiteHeader({
               onClick={() => toggleTab('categories')}
               className={`w-full py-2.5 px-4 rounded-xl font-black text-sm transition flex items-center justify-between shrink-0 cursor-pointer border ${
                 activeTab === 'categories'
-                  ? 'bg-[#FF9900] text-black border-[#FF9900]'
+                  ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
                   : 'bg-[#1a1a1a] hover:bg-[#252525] text-white border-gray-800'
               }`}
             >
@@ -172,7 +172,7 @@ export default function SiteHeader({
               onClick={() => toggleTab('pornstars')}
               className={`w-full py-2.5 px-4 rounded-xl font-black text-sm transition flex items-center justify-between shrink-0 cursor-pointer border ${
                 activeTab === 'pornstars'
-                  ? 'bg-[#FF9900] text-black border-[#FF9900]'
+                  ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
                   : 'bg-[#1a1a1a] hover:bg-[#252525] text-white border-gray-800'
               }`}
             >
@@ -189,7 +189,7 @@ export default function SiteHeader({
                   placeholder={
                     activeTab === 'categories' ? 'Filter categories...' : 'Filter pornstars...'
                   }
-                  className="w-full mb-2 px-3 py-1.5 rounded-lg bg-[#181818] border border-gray-800 focus:border-[#FF9900] text-xs text-white placeholder-gray-500 outline-none shrink-0"
+                  className="w-full mb-2 px-3 py-1.5 rounded-lg bg-[#161622] border border-gray-800 focus:border-[#8B5CF6] text-xs text-white placeholder-gray-500 outline-none shrink-0"
                 />
 
                 <div className="overflow-y-auto pr-1 flex flex-col gap-3 flex-1">
@@ -197,7 +197,7 @@ export default function SiteHeader({
                     <>
                       {mostSearched.length > 0 && (
                         <div className="flex flex-col gap-0.5">
-                          <div className="sticky top-0 bg-[#111] px-2 py-1 text-[11px] font-black uppercase tracking-wider text-[#FF9900] border-b border-gray-800/80">
+                          <div className="sticky top-0 bg-[#0e0e16]/85 backdrop-blur-md px-2 py-1 text-[11px] font-black uppercase tracking-wider text-[#8B5CF6] border-b border-gray-800/80">
                             Most Searched
                           </div>
                           {mostSearched.map((item) => (
@@ -206,7 +206,7 @@ export default function SiteHeader({
                               prefetch={false}
                               href={getCategoryHref(item)}
                               onClick={() => setSidebarOpen(false)}
-                              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-200 hover:text-black hover:bg-[#FF9900] transition"
+                              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-200 hover:text-black hover:bg-[#8B5CF6] transition"
                             >
                               {item}
                             </Link>
@@ -215,7 +215,7 @@ export default function SiteHeader({
                       )}
                       {groupedCategories.map(([letter, items]) => (
                         <div key={letter} className="flex flex-col gap-0.5">
-                          <div className="sticky top-0 bg-[#111] px-2 py-1 text-[11px] font-black uppercase tracking-wider text-[#FF9900] border-b border-gray-800/80">
+                          <div className="sticky top-0 bg-[#0e0e16]/85 backdrop-blur-md px-2 py-1 text-[11px] font-black uppercase tracking-wider text-[#8B5CF6] border-b border-gray-800/80">
                             {letter}
                           </div>
                           {items.map((item) => (
@@ -224,7 +224,7 @@ export default function SiteHeader({
                               prefetch={false}
                               href={getCategoryHref(item)}
                               onClick={() => setSidebarOpen(false)}
-                              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-300 hover:text-black hover:bg-[#FF9900] transition"
+                              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-300 hover:text-black hover:bg-[#8B5CF6] transition"
                             >
                               {item}
                             </Link>
@@ -235,7 +235,7 @@ export default function SiteHeader({
                   ) : (
                     groupedPornstars.map(([letter, items]) => (
                       <div key={letter} className="flex flex-col gap-0.5">
-                        <div className="sticky top-0 bg-[#111] px-2 py-1 text-[11px] font-black uppercase tracking-wider text-[#FF9900] border-b border-gray-800/80">
+                        <div className="sticky top-0 bg-[#0e0e16]/85 backdrop-blur-md px-2 py-1 text-[11px] font-black uppercase tracking-wider text-[#8B5CF6] border-b border-gray-800/80">
                           {letter}
                         </div>
                         {items.map((item) => (
@@ -244,7 +244,7 @@ export default function SiteHeader({
                             prefetch={false}
                             href={getPornstarHref(item)}
                             onClick={() => setSidebarOpen(false)}
-                            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-300 hover:text-black hover:bg-[#FF9900] transition"
+                            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-300 hover:text-black hover:bg-[#8B5CF6] transition"
                           >
                             {item}
                           </Link>

@@ -231,7 +231,7 @@ export default async function WatchPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#ddd]">
+    <div className="min-h-screen bg-[#050507] text-[#ddd]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -247,7 +247,7 @@ export default async function WatchPage({
             <VastPreRollPlayer embedUrl={embedUrl} title={pageTitle} poster={thumbUrl} />
           </div>
 
-          <div className="mt-4 bg-[#111] border border-gray-800 rounded-2xl p-4 sm:p-5">
+          <div className="mt-4 bg-[#0e0e16]/85 backdrop-blur-md border border-gray-800 rounded-2xl p-4 sm:p-5">
             <h1 className="text-lg sm:text-2xl font-black text-white leading-snug">
               {cleanTitle}
             </h1>
@@ -273,7 +273,7 @@ export default async function WatchPage({
                     prefetch={false}
                     key={tag}
                     href={`/?q=${encodeURIComponent(tag)}`}
-                    className="text-xs bg-[#1a1a1a] hover:bg-[#FF9900] hover:text-black text-gray-300 px-3 py-1 rounded-full border border-gray-800 transition"
+                    className="text-xs bg-[#1a1a1a] hover:bg-[#8B5CF6] hover:text-white text-gray-300 px-3 py-1 rounded-full border border-gray-800 transition"
                   >
                     #{tag}
                   </Link>
@@ -285,7 +285,7 @@ export default async function WatchPage({
 
         <section aria-label="Relevant Videos Based on What You Watched" className="mt-8">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg sm:text-2xl font-black text-[#FF9900]">
+            <h2 className="text-lg sm:text-2xl font-black text-[#8B5CF6]">
               Similar Videos
             </h2>
             <span className="text-xs text-gray-400">Page {relatedPage}</span>
@@ -311,18 +311,18 @@ export default async function WatchPage({
               <Link
                 prefetch={false}
                 href={`${canonicalPath}?page=${relatedPage - 1}`}
-                className="active:scale-95 px-6 py-2.5 bg-[#222] hover:bg-[#FF9900] hover:text-black rounded-full font-bold text-sm transition"
+                className="active:scale-95 px-6 py-2.5 bg-white/10 hover:bg-[#8B5CF6] hover:text-white rounded-full font-bold text-sm transition"
               >
                 ← Prev
               </Link>
             )}
-            <span className="px-4 py-2 bg-[#161616] rounded-full text-xs font-bold text-[#FF9900]">
+            <span className="px-4 py-2 bg-[#161622] rounded-full text-xs font-bold text-[#8B5CF6]">
               Page {relatedPage}
             </span>
             <Link
               prefetch={false}
               href={`${canonicalPath}?page=${relatedPage + 1}`}
-              className="active:scale-95 px-6 py-2.5 bg-[#222] hover:bg-[#FF9900] hover:text-black rounded-full font-bold text-sm transition"
+              className="active:scale-95 px-6 py-2.5 bg-white/10 hover:bg-[#8B5CF6] hover:text-white rounded-full font-bold text-sm transition"
             >
               Next →
             </Link>

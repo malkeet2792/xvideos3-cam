@@ -162,7 +162,7 @@ export default function VastPreRollPlayer({
           className="w-full h-full object-contain cursor-pointer"
         />
 
-        <span className="absolute top-3 left-3 bg-black/75 text-[#FF9900] text-xs font-bold px-2.5 py-1 rounded">
+        <span className="absolute top-3 left-3 bg-black/75 text-[#8B5CF6] text-xs font-bold px-2.5 py-1 rounded">
           Ad
         </span>
 
@@ -188,7 +188,7 @@ export default function VastPreRollPlayer({
               e.stopPropagation();
               setPhase('video');
             }}
-            className="absolute bottom-3 right-3 bg-[#FF9900] hover:bg-[#ffaa33] text-black text-xs sm:text-sm font-black px-4 py-2 rounded transition"
+            className="absolute bottom-3 right-3 bg-[#8B5CF6] hover:bg-[#ffaa33] text-black text-xs sm:text-sm font-black px-4 py-2 rounded transition"
           >
             Skip Ad →
           </button>
@@ -213,7 +213,7 @@ export default function VastPreRollPlayer({
         />
       )}
       <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
-        <div className="flex items-center gap-2 bg-[#FF9900] group-hover:bg-[#ffaa33] text-black font-black text-sm sm:text-base px-6 py-3 rounded-full shadow-xl transition">
+        <div className="flex items-center gap-2 bg-[#8B5CF6] group-hover:bg-[#ffaa33] text-black font-black text-sm sm:text-base px-6 py-3 rounded-full shadow-xl transition">
           {phase === 'loading' ? 'Loading...' : '▶ Play Video'}
         </div>
       </div>

@@ -15,18 +15,18 @@ export default function SiteFooter() {
         </p>
       </div>
       <nav aria-label="Legal and compliance links" className="flex flex-wrap items-center gap-4">
-        <Link prefetch={false} href="/web-series" className="hover:text-[#FF9900] transition">18+ Web Series</Link>
-          <Link prefetch={false} href="/terms" className="hover:text-[#FF9900] transition">
+        <Link prefetch={false} href="/web-series" className="hover:text-[#8B5CF6] transition">18+ Web Series</Link>
+          <Link prefetch={false} href="/terms" className="hover:text-[#8B5CF6] transition">
           Terms
         </Link>
-        <Link prefetch={false} href="/privacy" className="hover:text-[#FF9900] transition">
+        <Link prefetch={false} href="/privacy" className="hover:text-[#8B5CF6] transition">
           Privacy
         </Link>
-        <Link prefetch={false} href="/dmca" className="hover:text-[#FF9900] transition">
+        <Link prefetch={false} href="/dmca" className="hover:text-[#8B5CF6] transition">
           DMCA
         </Link>
-            <Link prefetch={false} href="/how-to-safely-stream-adult-videos-online" className="hover:text-[#FF9900] transition">Safe Streaming Guide</Link>
-        <Link prefetch={false} href="/2257" className="hover:text-[#FF9900] transition">
+            <Link prefetch={false} href="/how-to-safely-stream-adult-videos-online" className="hover:text-[#8B5CF6] transition">Safe Streaming Guide</Link>
+        <Link prefetch={false} href="/2257" className="hover:text-[#8B5CF6] transition">
           18 U.S.C. § 2257
         </Link>
       </nav>

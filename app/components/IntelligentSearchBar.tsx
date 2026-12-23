@@ -28,7 +28,7 @@ const DEFAULT_TRENDING_HINTS: SuggestionItem[] = [
 const BADGE_STYLE: Record<SuggestionItem['type'], { text: string; cls: string }> = {
   recent: { text: 'RECENT', cls: 'bg-emerald-500/20 text-emerald-300' },
   interest: { text: 'FOR YOU', cls: 'bg-purple-500/20 text-purple-300' },
-  desi: { text: 'TRENDING', cls: 'bg-[#FF9900]/20 text-[#FF9900]' },
+  desi: { text: 'TRENDING', cls: 'bg-[#8B5CF6]/20 text-[#8B5CF6]' },
   category: { text: 'CATEGORY', cls: 'bg-blue-500/20 text-blue-300' },
   pornstar: { text: 'STAR', cls: 'bg-pink-500/20 text-pink-300' },
   video: { text: 'SUGGESTED', cls: 'bg-neutral-700 text-neutral-300' },
@@ -207,7 +207,7 @@ export default function IntelligentSearchBar({
             placeholder="Search Indian, Desi MMS, Bhabhi, Telugu..."
             autoComplete="off"
             aria-label="Search videos"
-            className="w-full bg-[#1a1a1a] text-white text-sm pl-4 pr-8 py-2 rounded-full border border-gray-700 focus:border-[#FF9900] focus:outline-none"
+            className="w-full bg-[#1a1a1a] text-white text-sm pl-4 pr-8 py-2 rounded-full border border-gray-700 focus:border-[#8B5CF6] focus:outline-none"
           />
           {query && !isSearching && (
             <button
@@ -227,7 +227,7 @@ export default function IntelligentSearchBar({
         <button
           type="submit"
           disabled={isSearching}
-          className="bg-[#FF9900] hover:bg-[#ffaa33] disabled:opacity-90 text-black font-black text-xs sm:text-sm px-4 py-2 rounded-full shrink-0 transition cursor-pointer flex items-center gap-1.5"
+          className="bg-[#8B5CF6] hover:bg-[#ffaa33] disabled:opacity-90 text-black font-black text-xs sm:text-sm px-4 py-2 rounded-full shrink-0 transition cursor-pointer flex items-center gap-1.5"
         >
           {isSearching ? (
             <>
@@ -241,14 +241,14 @@ export default function IntelligentSearchBar({
       </form>
 
       {isSearching && (
-        <div className="fixed top-[62px] left-1/2 -translate-x-1/2 z-[10000] bg-[#161616] border border-[#FF9900] text-[#FF9900] px-4 py-1.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-black pointer-events-none">
-          <span className="inline-block w-3.5 h-3.5 border-2 border-[#FF9900] border-t-transparent rounded-full animate-spin" />
+        <div className="fixed top-[62px] left-1/2 -translate-x-1/2 z-[10000] bg-[#161622] border border-[#8B5CF6] text-[#8B5CF6] px-4 py-1.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-black pointer-events-none">
+          <span className="inline-block w-3.5 h-3.5 border-2 border-[#8B5CF6] border-t-transparent rounded-full animate-spin" />
           <span>Searching for &ldquo;{query}&rdquo;...</span>
         </div>
       )}
 
       {open && !isSearching && suggestions.length > 0 && (
-        <div className="absolute left-0 right-0 mt-1.5 bg-[#141414] border border-gray-700 rounded-2xl shadow-2xl z-[9999] max-h-80 overflow-y-auto">
+        <div className="absolute left-0 right-0 mt-1.5 bg-[#12121c] border border-gray-700 rounded-2xl shadow-2xl z-[9999] max-h-80 overflow-y-auto">
           {suggestions.map((item, idx) => {
             const badge = BADGE_STYLE[item.type] || BADGE_STYLE.video;
             const isHighlighted = idx === activeIdx;
@@ -262,7 +262,7 @@ export default function IntelligentSearchBar({
                 }}
                 className={`w-full px-4 py-2.5 text-left flex items-center justify-between gap-2 text-xs sm:text-sm border-b border-gray-800/70 last:border-b-0 transition cursor-pointer ${
                   isHighlighted
-                    ? 'bg-[#FF9900]/20 text-[#FF9900]'
+                    ? 'bg-[#8B5CF6]/20 text-[#8B5CF6]'
                     : 'text-gray-200 hover:bg-[#1f1f1f]'
                 }`}
               >

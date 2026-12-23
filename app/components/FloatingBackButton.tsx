@@ -19,7 +19,7 @@ export default function FloatingBackButton() {
       onClick={handleBack}
       aria-label="Go Back"
       title="Go Back"
-      className="fixed bottom-6 right-6 bg-[#FF9900] text-black w-14 h-14 rounded-full flex items-center justify-center shadow-2xl z-[10000] hover:bg-[#ffaa33] active:scale-95 transition text-3xl font-bold"
+      className="fixed bottom-6 right-6 bg-[#8B5CF6] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl z-[10000] hover:bg-[#ffaa33] active:scale-95 transition text-3xl font-bold"
     >
       ←
     </button>

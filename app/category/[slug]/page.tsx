@@ -113,7 +113,7 @@ export default async function CategoryPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#ddd]">
+    <div className="min-h-screen bg-[#050507] text-[#ddd]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
@@ -123,14 +123,14 @@ export default async function CategoryPage({
 
       <main className="max-w-7xl mx-auto px-4 py-6">
         <nav aria-label="Breadcrumb" className="text-xs text-gray-400 mb-3 flex items-center gap-2">
-          <Link prefetch={false} href="/" className="hover:text-[#FF9900] transition">
+          <Link prefetch={false} href="/" className="hover:text-[#8B5CF6] transition">
             IndianSexVideo.tv
           </Link>
           <span>/</span>
-          <span className="text-[#FF9900] font-semibold">{seo.titleHeading}</span>
+          <span className="text-[#8B5CF6] font-semibold">{seo.titleHeading}</span>
         </nav>
 
-        <div className="bg-[#111] border border-gray-800 rounded-2xl p-5 mb-6">
+        <div className="bg-[#0e0e16]/85 backdrop-blur-md border border-gray-800 rounded-2xl p-5 mb-6">
           <h1 className="text-2xl sm:text-3xl font-black text-white">
             {seo.titleHeading}{page > 1 ? ` - Page ${page}` : ''}
           </h1>
@@ -144,7 +144,7 @@ export default async function CategoryPage({
                   <a
                     key={relSlug}
                     href={`/category/${relSlug}`}
-                    className="text-xs bg-[#141414] hover:bg-[#FF9900] hover:text-black text-gray-300 px-3 py-1 rounded-full border border-gray-800 transition capitalize"
+                    className="text-xs bg-[#12121c] hover:bg-[#8B5CF6] hover:text-white text-gray-300 px-3 py-1 rounded-full border border-gray-800 transition capitalize"
                   >
                     {relSlug.replace(/-/g, ' ')}
                   </a>
@@ -178,18 +178,18 @@ export default async function CategoryPage({
             <Link
               prefetch={false}
               href={page === 2 ? `/category/${slug}` : `/category/${slug}?page=${page - 1}`}
-              className="active:scale-95 px-6 py-3 bg-[#222] hover:bg-[#FF9900] hover:text-black rounded-full font-bold transition"
+              className="active:scale-95 px-6 py-3 bg-white/10 hover:bg-[#8B5CF6] hover:text-white rounded-full font-bold transition"
             >
               ← Prev
             </Link>
           )}
-          <span className="px-4 py-2 bg-[#161616] rounded-full text-sm font-bold text-[#FF9900]">
+          <span className="px-4 py-2 bg-[#161622] rounded-full text-sm font-bold text-[#8B5CF6]">
             Page {page}
           </span>
           <Link
             prefetch={false}
             href={`/category/${slug}?page=${page + 1}`}
-            className="active:scale-95 px-6 py-3 bg-[#222] hover:bg-[#FF9900] hover:text-black rounded-full font-bold transition"
+            className="active:scale-95 px-6 py-3 bg-white/10 hover:bg-[#8B5CF6] hover:text-white rounded-full font-bold transition"
           >
             Next →
           </Link>
