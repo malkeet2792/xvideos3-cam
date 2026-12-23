@@ -28,4 +28,4 @@ jobs:
         run: |
           ssh -o StrictHostKeyChecking=no -i ~/.ssh/oracle.key ubuntu@192.18.146.171 "cd /var/www/indiansexvideo && git fetch origin main && git reset --hard origin/main"
           rsync -az --delete --exclude='cache/' -e "ssh -o StrictHostKeyChecking=no -i ~/.ssh/oracle.key" .next/ ubuntu@192.18.146.171:/var/www/indiansexvideo/.next/
-          ssh -o StrictHostKeyChecking=no -i ~/.ssh/oracle.key ubuntu@192.18.146.171 "cd /var/www/indiansexvideo && npm ci --omit=dev && pm2 restart indiansexvideo"
+          ssh -o StrictHostKeyChecking=no -i ~/.ssh/oracle.key ubuntu@192.18.146.171 "cd /var/www/indiansexvideo && pm2 restart indiansexvideo"
