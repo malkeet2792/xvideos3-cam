@@ -8,7 +8,7 @@ import { getTelegramClient, getTelegramChannelPeer } from "../../../../lib/teleg
 const execFileAsync = promisify(execFile);
 
 export const runtime = "nodejs";
-export const revalidate = 86400;
+export const dynamic = "force-dynamic";
 
 const CACHE_DIR = path.join(process.cwd(), "data", "tg-thumbs");
 const inFlight = new Map<number, Promise<Buffer | null>>();
@@ -40,45 +40,83 @@ function getDurationFromMessage(message: any): number {
   return 0;
 }
 
+async function grabFrame(streamUrl: string, timestamp: number, outFile: string): Promise<boolean> {
+  try {
+    await execFileAsync(
+      "ffmpeg",
+      [
+        "-y",
+        "-loglevel", "error",
+        "-ss", String(timestamp),
+        "-i", streamUrl,
+        "-frames:v", "1",
+        "-vf", "scale=214:360:force_original_aspect_ratio=increase,crop=214:360",
+        "-q:v", "4",
+        outFile,
+      ],
+      { timeout: 30000 }
+    );
+    const stat = await fs.stat(outFile);
+    return stat.size > 0;
+  } catch (err: any) {
+    console.error(`[tg-thumb] frame grab failed at ${timestamp}s:`, err?.stderr || err?.message || err);
+    return false;
+  }
+}
+
 async function generate3PanelCollage(numericId: number, durationSec: number): Promise<Buffer | null> {
   const port = process.env.PORT || "3000";
   const streamUrl = `http://127.0.0.1:${port}/api/tg-stream/${numericId}`;
   const outPath = path.join(CACHE_DIR, `${numericId}-3p.jpg`);
+  const f1 = path.join(CACHE_DIR, `.tmp-${numericId}-1.jpg`);
+  const f2 = path.join(CACHE_DIR, `.tmp-${numericId}-2.jpg`);
+  const f3 = path.join(CACHE_DIR, `.tmp-${numericId}-3.jpg`);
 
   const safeDur = durationSec > 3 ? durationSec : 60;
   const t1 = Math.max(1, Math.floor(safeDur * 0.2));
   const t2 = Math.max(2, Math.floor(safeDur * 0.5));
   const t3 = Math.max(3, Math.floor(safeDur * 0.8));
 
-  const filter =
-    "[0:v]scale=214:360:force_original_aspect_ratio=increase,crop=214:360[v0];" +
-    "[1:v]scale=214:360:force_original_aspect_ratio=increase,crop=214:360[v1];" +
-    "[2:v]scale=214:360:force_original_aspect_ratio=increase,crop=214:360[v2];" +
-    "[v0][v1][v2]hstack=inputs=3[out]";
-
   try {
     await fs.mkdir(CACHE_DIR, { recursive: true });
+
+    // Grab frames sequentially to avoid concurrent Telegram OFFSET_INVALID errors
+    const ok1 = await grabFrame(streamUrl, t1, f1);
+    const ok2 = await grabFrame(streamUrl, t2, f2);
+    const ok3 = await grabFrame(streamUrl, t3, f3);
+
+    if (!ok1 || !ok2 || !ok3) {
+      return null;
+    }
+
     await execFileAsync(
       "ffmpeg",
       [
         "-y",
         "-loglevel", "error",
-        "-ss", String(t1), "-i", streamUrl,
-        "-ss", String(t2), "-i", streamUrl,
-        "-ss", String(t3), "-i", streamUrl,
-        "-filter_complex", filter,
+        "-i", f1,
+        "-i", f2,
+        "-i", f3,
+        "-filter_complex", "[0:v][1:v][2:v]hstack=inputs=3[out]",
         "-map", "[out]",
         "-frames:v", "1",
         "-q:v", "4",
         outPath,
       ],
-      { timeout: 25000 }
+      { timeout: 15000 }
     );
+
     const buf = await fs.readFile(outPath);
     return buf.length > 0 ? buf : null;
-  } catch (err) {
-    console.error(`[tg-thumb] ffmpeg failed for ${numericId}:`, err);
+  } catch (err: any) {
+    console.error(`[tg-thumb] hstack failed for ${numericId}:`, err?.stderr || err?.message || err);
     return null;
+  } finally {
+    await Promise.all([
+      fs.unlink(f1).catch(() => {}),
+      fs.unlink(f2).catch(() => {}),
+      fs.unlink(f3).catch(() => {}),
+    ]);
   }
 }
 
@@ -108,12 +146,12 @@ async function getCachedThumb(numericId: number): Promise<Buffer | null> {
       const message = messages?.[0];
       if (!message || !message.media) return null;
 
-      // 1. Generate and cache 3-panel collage via ffmpeg
+      // 1. Generate and cache 3-panel collage via sequential ffmpeg grabs
       const durationSec = getDurationFromMessage(message);
       const collageBuf = await generate3PanelCollage(numericId, durationSec);
       if (collageBuf) return collageBuf;
 
-      // 2. Fallback to existing Telegram thumbnail if ffmpeg fails or is unavailable
+      // 2. Fallback to existing Telegram thumbnail if ffmpeg fails
       try {
         const existingLegacy = await fs.readFile(legacyPath);
         if (existingLegacy.length > 0) return existingLegacy;
@@ -168,7 +206,7 @@ export async function GET(
       status: 200,
       headers: {
         "Content-Type": "image/svg+xml",
-        "Cache-Control": "public, max-age=300",
+        "Cache-Control": "no-store, no-cache, must-revalidate",
       },
     });
   } catch (err) {
