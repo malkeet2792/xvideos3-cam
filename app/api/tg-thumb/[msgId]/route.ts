@@ -15,8 +15,9 @@ const inFlight = new Map<number, Promise<Buffer | null>>();
 let activeDownloads = 0;
 const waitQueue: Array<() => void> = [];
 
+// Limit to 1 concurrent FFmpeg job so the 1 GB VM doesn't stall or timeout
 function acquireSlot(): Promise<void> {
-  if (activeDownloads < 2) {
+  if (activeDownloads < 1) {
     activeDownloads++;
     return Promise.resolve();
   }
@@ -40,7 +41,7 @@ function getDurationFromMessage(message: any): number {
   return 0;
 }
 
-async function grabFrame(streamUrl: string, timestamp: number, outFile: string): Promise<boolean> {
+async function grabFrame(streamUrl: string, timestamp: number, outFile: string): Promise<number> {
   try {
     await execFileAsync(
       "ffmpeg",
@@ -54,13 +55,12 @@ async function grabFrame(streamUrl: string, timestamp: number, outFile: string):
         "-q:v", "4",
         outFile,
       ],
-      { timeout: 30000 }
+      { timeout: 35000 }
     );
     const stat = await fs.stat(outFile);
-    return stat.size > 0;
-  } catch (err: any) {
-    console.error(`[tg-thumb] frame grab failed at ${timestamp}s:`, err?.stderr || err?.message || err);
-    return false;
+    return stat.size;
+  } catch {
+    return 0;
   }
 }
 
@@ -68,25 +68,44 @@ async function generate3PanelCollage(numericId: number, durationSec: number): Pr
   const port = process.env.PORT || "3000";
   const streamUrl = `http://127.0.0.1:${port}/api/tg-stream/${numericId}`;
   const outPath = path.join(CACHE_DIR, `${numericId}-3p.jpg`);
-  const f1 = path.join(CACHE_DIR, `.tmp-${numericId}-1.jpg`);
-  const f2 = path.join(CACHE_DIR, `.tmp-${numericId}-2.jpg`);
-  const f3 = path.join(CACHE_DIR, `.tmp-${numericId}-3.jpg`);
 
-  const safeDur = durationSec > 3 ? durationSec : 60;
-  const t1 = Math.max(1, Math.floor(safeDur * 0.2));
-  const t2 = Math.max(2, Math.floor(safeDur * 0.5));
-  const t3 = Math.max(3, Math.floor(safeDur * 0.8));
+  const safeDur = durationSec > 6 ? durationSec : 60;
+  // Sample 6 points across the video to avoid intros/outros and dark fades
+  const fractions = [0.1, 0.25, 0.4, 0.55, 0.7, 0.85];
+  const timestamps = Array.from(
+    new Set(fractions.map((f) => Math.max(1, Math.min(safeDur - 1, Math.floor(safeDur * f)))))
+  );
+
+  const candidates: Array<{ time: number; file: string; size: number }> = [];
 
   try {
     await fs.mkdir(CACHE_DIR, { recursive: true });
 
-    // Grab frames sequentially to avoid concurrent Telegram OFFSET_INVALID errors
-    const ok1 = await grabFrame(streamUrl, t1, f1);
-    const ok2 = await grabFrame(streamUrl, t2, f2);
-    const ok3 = await grabFrame(streamUrl, t3, f3);
+    for (let i = 0; i < timestamps.length; i++) {
+      const t = timestamps[i];
+      const f = path.join(CACHE_DIR, `.tmp-${numericId}-${i}.jpg`);
+      const size = await grabFrame(streamUrl, t, f);
+      // Skip empty or near-black solid frames (< 2.5 KB is usually blank/dark)
+      if (size > 2500) {
+        candidates.push({ time: t, file: f, size });
+      } else {
+        await fs.unlink(f).catch(() => {});
+      }
+    }
 
-    if (!ok1 || !ok2 || !ok3) {
+    if (candidates.length === 0) {
       return null;
+    }
+
+    // Automatically pick the 3 most detailed frames (largest JPEG size), then sort by time
+    const best3 = candidates
+      .sort((a, b) => b.size - a.size)
+      .slice(0, 3)
+      .sort((a, b) => a.time - b.time);
+
+    // If only 1 or 2 usable frames were grabbed, repeat to fill 3 panels cleanly
+    while (best3.length < 3) {
+      best3.push(best3[best3.length - 1]);
     }
 
     await execFileAsync(
@@ -94,9 +113,9 @@ async function generate3PanelCollage(numericId: number, durationSec: number): Pr
       [
         "-y",
         "-loglevel", "error",
-        "-i", f1,
-        "-i", f2,
-        "-i", f3,
+        "-i", best3[0].file,
+        "-i", best3[1].file,
+        "-i", best3[2].file,
         "-filter_complex", "[0:v][1:v][2:v]hstack=inputs=3[out]",
         "-map", "[out]",
         "-frames:v", "1",
@@ -109,14 +128,12 @@ async function generate3PanelCollage(numericId: number, durationSec: number): Pr
     const buf = await fs.readFile(outPath);
     return buf.length > 0 ? buf : null;
   } catch (err: any) {
-    console.error(`[tg-thumb] hstack failed for ${numericId}:`, err?.stderr || err?.message || err);
+    console.error(`[tg-thumb] collage failed for ${numericId}:`, err?.stderr || err?.message || err);
     return null;
   } finally {
-    await Promise.all([
-      fs.unlink(f1).catch(() => {}),
-      fs.unlink(f2).catch(() => {}),
-      fs.unlink(f3).catch(() => {}),
-    ]);
+    await Promise.all(
+      candidates.map((c) => fs.unlink(c.file).catch(() => {}))
+    );
   }
 }
 
@@ -126,7 +143,7 @@ async function getCachedThumb(numericId: number): Promise<Buffer | null> {
 
   try {
     const existingCollage = await fs.readFile(collagePath);
-    if (existingCollage.length > 0) return existingCollage;
+    if (existingCollage.length > 2000) return existingCollage;
   } catch {}
 
   const existingPromise = inFlight.get(numericId);
@@ -137,7 +154,7 @@ async function getCachedThumb(numericId: number): Promise<Buffer | null> {
     try {
       try {
         const recheck = await fs.readFile(collagePath);
-        if (recheck.length > 0) return recheck;
+        if (recheck.length > 2000) return recheck;
       } catch {}
 
       const client = await getTelegramClient();
@@ -146,12 +163,12 @@ async function getCachedThumb(numericId: number): Promise<Buffer | null> {
       const message = messages?.[0];
       if (!message || !message.media) return null;
 
-      // 1. Generate and cache 3-panel collage via sequential ffmpeg grabs
+      // 1. Generate and cache best 3-panel collage via sequential FFmpeg grabs
       const durationSec = getDurationFromMessage(message);
       const collageBuf = await generate3PanelCollage(numericId, durationSec);
       if (collageBuf) return collageBuf;
 
-      // 2. Fallback to existing Telegram thumbnail if ffmpeg fails
+      // 2. Fallback to existing Telegram thumbnail if FFmpeg fails completely
       try {
         const existingLegacy = await fs.readFile(legacyPath);
         if (existingLegacy.length > 0) return existingLegacy;
