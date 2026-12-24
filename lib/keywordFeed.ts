@@ -1,3 +1,4 @@
+import { filterDmcaVideos } from "./dmcaBlocked";
 import { BLOCKED_VIDEO_IDS } from "../lib/blockedVideos";
 import manualVideos from '../data/manual-videos.json';
 
@@ -230,7 +231,7 @@ export async function searchUnifiedVideos(
   // 1. Primary exact query
   const primary = await queryEpornerApiRaw(cleanQuery, safePage, order, perPage);
   if (primary.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).length > 0) {
-    return primary.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).slice(0, perPage);
+    return filterDmcaVideos(primary.videos)?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).slice(0, perPage);
   }
 
   // 2. Wrapped page / alternate sort if user paginated beyond totalPages
@@ -240,7 +241,7 @@ export async function searchUnifiedVideos(
     const wrappedPage = ((safePage - 1) % primary.totalPages) + 1;
     const secondary = await queryEpornerApiRaw(cleanQuery, wrappedPage, altOrder, perPage);
     if (secondary.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).length > 0) {
-      return secondary.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).slice(0, perPage);
+      return filterDmcaVideos(secondary.videos)?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).slice(0, perPage);
     }
   }
 
@@ -253,14 +254,14 @@ export async function searchUnifiedVideos(
   if (meaningfulToken && meaningfulToken.toLowerCase() !== cleanQuery.toLowerCase()) {
     const tokenRes = await queryEpornerApiRaw(meaningfulToken, safePage, 'most-popular', perPage);
     if (tokenRes.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).length > 0) {
-      return tokenRes.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).slice(0, perPage);
+      return filterDmcaVideos(tokenRes.videos)?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).slice(0, perPage);
     }
   }
 
   // 4. Guaranteed warm fallback pool so no category page ever opens empty
   const guaranteed = await queryEpornerApiRaw('indian desi', ((safePage - 1) % 5) + 1, 'most-popular', perPage);
   if (guaranteed.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).length > 0) {
-    return guaranteed.videos?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).slice(0, perPage);
+    return filterDmcaVideos(guaranteed.videos)?.filter((_v: { id?: string }) => !BLOCKED_VIDEO_IDS.has(String(_v?.id || ""))).slice(0, perPage);
   }
 
   return getPinnedVideos().slice(0, perPage);
