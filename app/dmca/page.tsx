@@ -35,7 +35,7 @@ export default function DmcaPage() {
             <li>Your contact email and a statement of good-faith belief.</li>
           </ul>
           <p className="pt-2">
-            Send takedown notices to: <strong className="text-[#8B5CF6]">dmca@indiansexvideo.tv</strong>. Verified requests are processed within 24–48 hours.
+            Send takedown notices to: <strong className="text-[#8B5CF6]">indiansexvideo@proton.me</strong>. Verified requests are processed within 24–48 hours.
           </p>
         </section>
       </main>

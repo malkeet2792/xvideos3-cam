@@ -67,10 +67,10 @@ export default function PartnersPage() {
           Want your directory or adult site listed here? Place our link on your site first, then
           email your page URL and preferred anchor text to{' '}
           <a
-            href="mailto:admin@indiansexvideo.tv"
+            href="mailto:indiansexvideo@proton.me"
             className="font-medium text-amber-400 underline"
           >
-            admin@indiansexvideo.tv
+            indiansexvideo@proton.me
           </a>
           . We review and publish reciprocal links within 24 hours.
         </p>
