@@ -45,7 +45,7 @@ export function isDmcaBlockedUploader(uploader?: string | null): boolean {
   return DMCA_BLOCKED_UPLOADERS.has(String(uploader).trim().toLowerCase());
 }
 
-export function filterDmcaVideos<T extends Record<string, any>>(videos: T[]): T[] {
+export function filterDmcaVideos<T extends Record<string, any>>(videos?: T[] | null): T[] {
   if (!Array.isArray(videos)) return [];
   return videos.filter(
     (v) =>

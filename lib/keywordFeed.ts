@@ -302,3 +302,11 @@ export async function getHourlyKeywordFeed(
 
   return [...pinned, ...liveResults.filter((v) => !pinnedIds.has(v.id))].slice(0, limit);
 }
+
+export const SPAM_TITLE_REGEX =
+  /(https?:\/\/|t\.me\/|\btg[-_\s]|telegram|whatsapp|\bdm\s+\S+|@[a-z0-9_]{3,}|\bbokep\b|\bindo\b|indoav|\btante\b|\bparkir\b|\bhermosa\b|\bprincesa\b)/i;
+
+export function isCleanVideoTitle(title: string | undefined | null): boolean {
+  if (!title) return false;
+  return !SPAM_TITLE_REGEX.test(title);
+}
